@@ -1,0 +1,143 @@
+/* Responsive fixes for the clipped Skin Studio and crowded server cards. */
+.skin-workspace,
+.skin-workspace > *,
+.skin-character,
+.skin-library,
+.skin-character > *,
+.skin-apply,
+.skin-target-grid,
+.skin-target-grid > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.skin-workspace {
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.skin-character {
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr);
+  overflow: visible;
+}
+
+.skin-character-header {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.skin-character-title { min-width: 0; flex: 1 1 180px; }
+.skin-character-actions { min-width: 0; max-width: 100%; flex: 0 1 auto; flex-wrap: wrap; }
+.skin-character-actions .skin-header-apply { min-width: 0; max-width: 100%; white-space: nowrap; }
+
+.skin-character .skin-apply {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.skin-apply > *,
+.skin-apply-heading,
+.skin-apply-heading > div,
+.skin-sync-card,
+.skin-sync-heading,
+.skin-network-progress,
+.skin-network-endpoint {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.skin-apply .field-label,
+.skin-apply .field-label select,
+.skin-apply .skin-server-picker,
+.skin-apply .skin-server-picker label,
+.skin-apply .skin-server-picker label span {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.skin-target-grid { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.skin-target-grid button {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 8px;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.skin-apply .muted,
+.skin-apply .skin-action-error,
+.skin-apply .skin-action-success,
+.skin-sync-card p,
+.skin-network-endpoint code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Give the server name and address a full readable line, then spread actions
+   across the card instead of squeezing them into a narrow right-hand column. */
+.server-card {
+  display: grid !important;
+  grid-template-columns: 62px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 12px;
+}
+
+.server-symbol {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 60px;
+  height: 60px;
+}
+
+.server-description { grid-column: 2; grid-row: 1; min-width: 0; }
+.server-description h3 { margin: 0 0 4px; font-size: 17px; line-height: 1.3; }
+.server-description > p { margin: 0; overflow-wrap: anywhere; white-space: normal; }
+.server-description .server-motd { max-width: 90ch; }
+.server-actions {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  width: 100%;
+  max-width: none;
+  gap: 7px;
+  justify-content: stretch;
+}
+.server-actions > * { width: 100%; min-width: 0; justify-content: center; }
+.server-actions .server-refresh-button { margin: 0; white-space: nowrap; overflow: hidden; }
+.server-actions .icon-button { min-width: 0; }
+
+@media (max-width: 1260px) {
+  .skin-workspace { grid-template-columns: minmax(0, 1fr); }
+  .skin-character { grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); }
+}
+
+@media (max-width: 850px) {
+  .skin-character { grid-template-columns: minmax(0, 1fr); }
+  .skin-character-header,
+  .skin-preview-world,
+  .skin-character .preview-toolbar,
+  .skin-character .skin-model-picker,
+  .skin-character .skin-apply { grid-column: 1; }
+  .skin-character .skin-apply { grid-row: auto; max-height: none; }
+  .server-card { grid-template-columns: 50px minmax(0, 1fr); column-gap: 12px; }
+  .server-symbol { width: 48px; height: 48px; }
+}
+
+.launcher-lifecycle-settings .section-heading h3 { display:flex; align-items:center; gap:9px; }
+.launcher-lifecycle-settings .section-heading h3 svg { flex:none; }
+@media (max-width: 560px) {
+  .server-card { grid-template-columns: minmax(0, 1fr); }
+  .server-symbol { grid-column: 1; grid-row: 1; }
+  .server-description { grid-column: 1; grid-row: 2; }
+  .server-actions { grid-column: 1; grid-row: 3; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

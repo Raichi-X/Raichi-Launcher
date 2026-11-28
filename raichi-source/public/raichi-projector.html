@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; media-src blob:">
+  <title>Raichi Game Projector</title>
+  <link rel="stylesheet" href="raichi-projector.css">
+  <script defer src="raichi-projector.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div>
+      <h1>Game Projector</h1>
+      <p id="capture-status" data-state="idle" role="status">Ready to mirror your Minecraft window.</p>
+    </div>
+    <div class="buttons">
+      <label class="capture-rate">Capture limit<select id="frame-rate" aria-label="Capture frame rate"><option value="15">15 FPS</option><option value="30" selected>30 FPS</option><option value="60">60 FPS</option></select></label>
+      <button id="toggle-mirror" class="primary" type="button">Start mirroring</button>
+      <button id="toggle-fullscreen" type="button">Fullscreen</button>
+    </div>
+  </header>
+  <nav class="bar modes" aria-label="Saved framing modes">
+    <div class="buttons"><button id="mode-fit" type="button" aria-pressed="true">Full view <kbd>1</kbd></button><button id="mode-focus" type="button" aria-pressed="false">Crosshair zoom <kbd>2</kbd></button><button id="mode-custom" type="button" aria-pressed="false">My framing <kbd>3</kbd></button></div>
+    <button id="toggle-metrics" type="button" aria-pressed="true">Capture details <kbd>I</kbd></button>
+  </nav>
+  <main id="stage" aria-label="Minecraft window">
+    <p id="empty">Start mirroring to show Minecraft here.</p>
+    <video id="projector-video" muted playsinline hidden></video>
+    <output id="capture-metrics" aria-label="Capture details">Capture idle</output>
+  </main>
+  <footer class="bar framing">
+    <label>Zoom <output id="zoom-value" for="zoom">100%</output>
+      <input id="zoom" type="range" min="100" max="800" value="100">
+    </label>
+    <label>Horizontal position
+      <input id="horizontal" type="range" min="0" max="100" value="50" disabled>
+    </label>
+    <label>Vertical position
+      <input id="vertical" type="range" min="0" max="100" value="50" disabled>
+    </label>
+    <button id="reset-framing" type="button">Reset framing</button>
+    <p class="shortcuts">Shortcuts work while this window is focused. F11 opens fullscreen. Framing saves for this profile.</p>
+    <p id="settings-warning" role="status" hidden></p>
+  </footer>
+</body>
+</html>

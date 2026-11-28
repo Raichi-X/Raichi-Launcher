@@ -1,0 +1,92 @@
+{
+  "name": "raichi-reference-rebuild",
+  "productName": "Raichi R29 Premium HUD Studio",
+  "version": "2.0.0-preview.94",
+  "private": true,
+  "author": "Raichi Launcher contributors",
+  "raichiBundledAi": false,
+  "description": "Raichi Launcher, an independent Minecraft launcher and native client",
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "pnpm assets:prepare && vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "build": "pnpm check && pnpm assets:prepare && vite build && node scripts/build-electron.mjs",
+    "start": "electron .",
+    "package:dir": "pnpm build && node scripts/package-r29.mjs --dir",
+    "package:zip": "pnpm build && node scripts/package-r29.mjs --zip",
+    "package:installer": "pnpm build && node scripts/package-r29.mjs --installer",
+    "check:package": "node scripts/check-packaged-startup.mjs",
+    "client:sync": "node scripts/sync-native-clients.mjs",
+    "assets:prepare": "node scripts/prepare-public-assets.mjs",
+    "test": "node scripts/test-public.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "1.52.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "skinview3d": "3.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.4",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "electron": "44.9.1",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vite": "8.3.3"
+  },
+  "build": {
+    "electronDist": "node_modules/electron/dist",
+    "extraResources": [
+      {
+        "from": "resources/raichi.ico",
+        "to": "raichi.ico"
+      },
+      {
+        "from": "service-config.json",
+        "to": "service-config.json"
+      },
+      {
+        "from": "skin-network-free",
+        "to": "skin-network",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "resources/client",
+        "to": "client",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "appId": "org.raichi.launcher.opensource",
+    "afterPack": "scripts/after-pack.cjs",
+    "productName": "Raichi Launcher Source Preview",
+    "directories": {
+      "output": "outputs/Raichi-v94-source"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/main.cjs",
+      "dist-electron/preload.cjs",
+      "package.json",
+      "NOTICE.md",
+      "LICENSE"
+    ],
+    "win": {
+      "target": "zip",
+      "signAndEditExecutable": false
+    },
+    "artifactName": "Raichi-R29-HUD-Studio-${version}-${os}-${arch}.${ext}"
+  },
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

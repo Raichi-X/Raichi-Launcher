@@ -1,0 +1,585 @@
+{
+  "copied": 2051,
+  "excluded": [
+    {
+      "path": "raichi-source/public/art/panoramas/1.21/panorama_0.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/1.21/panorama_1.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/1.21/panorama_2.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/1.21/panorama_3.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/1.21/panorama_4.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/1.21/panorama_5.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.1/panorama_0.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.1/panorama_1.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.1/panorama_2.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.1/panorama_3.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.1/panorama_4.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.1/panorama_5.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.2/panorama_0.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.2/panorama_1.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.2/panorama_2.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.2/panorama_3.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.2/panorama_4.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.2/panorama_5.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.3/panorama_0.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.3/panorama_1.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.3/panorama_2.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.3/panorama_3.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.3/panorama_4.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/panoramas/26.3/panorama_5.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/aquatic.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/armored-paws.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/bundles-bravery.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/buzzy-bees.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/caves-cliffs-1.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/caves-cliffs-2.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/chaos-cubed.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/chase-the-skies.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/classic-panorama.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/copper-age.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/garden-awakens.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/ice-caves-snapshot.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/mounts-of-mayhem.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/nether-update.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/release-art-provenance.json",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/spring-to-life.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/tiny-takeover.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/trails-tales.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/tricky-trials.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/village-pillage.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/wild-update.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/art/versions/wilderness-bound.jpg",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/skinviewer/default-skin.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/public/skinviewer/skinview3d.bundle.js",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "raichi-source/scripts/archive-generated-ui-checks.ps1",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/capture-actual-version-window.cjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/capture-owned-version-window.ps1",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-companion-runtime.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-content-transfer-live.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-java-argument-encoding.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-java-controls.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-java-wrapper-arguments.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-java-wrapper-parent-exit.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-launch-live.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-launch.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-legacy-components-ui-ipc.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-media-projects-video.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-modrinth-install-live.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-modrinth-ui-live.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-native-phase1-gameplay.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-performance-ui.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-profile-handoff-windows-lock.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-profile-switch-native.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-quick-play-world.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-recovery-move.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/check-skin-export-v68.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/clean-stale-restore-cache.py",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/cleanup-obsolete-raichi-20261122-r2.ps1",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/cleanup-superseded-builds-20261122.ps1",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/clear-superseded-builds.ps1",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/deploy-current-preview-20261101.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/deploy-user-client.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/inspect-hardcore-saves.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/inspect-neoforge-official.cjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/inspect-official-version-loader-metadata.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/install-verified-preview.ps1",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/java-controls-service-fixture.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/open-phase1-isolated.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/owned-launch-service-case.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/package-current-preview-20261101.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-offline.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-preview-zip-offline.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-public-test-v71.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-hud-studio-clean-preview.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-hud-studio-focus-preview.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-hud-studio-minimal-preview.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-hud-studio-v58.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-short-output.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-v64.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-v65.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-v66.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-v67.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-v68.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-v69.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-v70.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-v72.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-v73.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-v74.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-v75.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-r29-v76.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/package-verified-windows.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/prepare-actual-version-case-electron.cjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/prepare-actual-version-case-electron.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/prepare-actual-version-case.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/prepare-current-preview-20261101.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/prepare-hardcore-recovery.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/prepare-owned-component-runtime-case.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/prepare-renderer-fixture.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/record-version-window-review.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/refresh-owned-version-catalog.mjs",
+      "reason": "Historical personal-machine release maintenance script"
+    },
+    {
+      "path": "raichi-source/scripts/refresh-version-profile-art.mjs",
+      "reason": "Downloads unlicensed game marketing art; public assets use original replacements"
+    },
+    {
+      "path": "raichi-source/scripts/release-v70-archives.mjs",
+      "reason": "Machine-specific cleanup/deployment or obsolete package script"
+    },
+    {
+      "path": "raichi-source/scripts/run-actual-version-case.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/seal-owned-version-matrix.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "raichi-source/scripts/summarize-actual-version-matrix.mjs",
+      "reason": "Private machine path, private identity or machine-specific integration test"
+    },
+    {
+      "path": "native-client/gradle/wrapper/gradle-wrapper.jar",
+      "reason": "Generated/binary or unsupported file type"
+    },
+    {
+      "path": "native-client/src/client/resources/assets/raichi/font/geist-bold.ttf",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "native-client/src/client/resources/assets/raichi/textures/ui/studio-landscape.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "native-client/src/client/resources/META-INF/raichi/geist-source.json",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "native-client-1.21.9-candidate/gradle/wrapper/gradle-wrapper.jar",
+      "reason": "Generated/binary or unsupported file type"
+    },
+    {
+      "path": "native-client-1.21.9-candidate/src/client/resources/assets/raichi/font/geist-bold.ttf",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "native-client-1.21.9-candidate/src/client/resources/assets/raichi/textures/ui/studio-landscape.png",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    },
+    {
+      "path": "native-client-1.21.9-candidate/src/client/resources/META-INF/raichi/geist-source.json",
+      "reason": "Game/vendor artwork or derived asset; public replacement supplied as applicable"
+    }
+  ],
+  "modified": [
+    "native-client/src/client/java/in/raichi/client/network/ServerBridgeTransport.java",
+    "native-client-1.21.9-candidate/src/client/java/in/raichi/client/network/ServerBridgeTransport.java",
+    "docs/preview-94-client-registry.json",
+    "raichi-source/src/shared/client-builds.json",
+    "raichi-source/service-config.json",
+    "raichi-source/service-config.example.json",
+    "raichi-source/package.json",
+    "raichi-source/scripts/prepare-public-assets.mjs",
+    "raichi-source/src/shared/default-player.ts",
+    "raichi-source/electron/main.ts",
+    "native-client/src/client/resources/assets/raichi/font/geist-bold.ttf",
+    "native-client/src/client/resources/META-INF/raichi/geist-source.json",
+    "native-client-1.21.9-candidate/src/client/resources/assets/raichi/font/geist-bold.ttf",
+    "native-client-1.21.9-candidate/src/client/resources/META-INF/raichi/geist-source.json",
+    "raichi-source/public/art/versions/aquatic.svg",
+    "raichi-source/public/art/versions/armored-paws.svg",
+    "raichi-source/public/art/versions/bundles-bravery.svg",
+    "raichi-source/public/art/versions/buzzy-bees.svg",
+    "raichi-source/public/art/versions/caves-cliffs-1.svg",
+    "raichi-source/public/art/versions/caves-cliffs-2.svg",
+    "raichi-source/public/art/versions/chaos-cubed.svg",
+    "raichi-source/public/art/versions/chase-the-skies.svg",
+    "raichi-source/public/art/versions/classic-panorama.svg",
+    "raichi-source/public/art/versions/copper-age.svg",
+    "raichi-source/public/art/versions/garden-awakens.svg",
+    "raichi-source/public/art/versions/ice-caves-snapshot.svg",
+    "raichi-source/public/art/versions/mounts-of-mayhem.svg",
+    "raichi-source/public/art/versions/nether-update.svg",
+    "raichi-source/public/art/versions/spring-to-life.svg",
+    "raichi-source/public/art/versions/tiny-takeover.svg",
+    "raichi-source/public/art/versions/trails-tales.svg",
+    "raichi-source/public/art/versions/tricky-trials.svg",
+    "raichi-source/public/art/versions/village-pillage.svg",
+    "raichi-source/public/art/versions/wild-update.svg",
+    "raichi-source/public/art/versions/wilderness-bound.svg",
+    "raichi-source/src/shared/version-art.ts",
+    "raichi-source/src/styles/r29-visual-refresh.css",
+    "raichi-source/public/art/panoramas/1.21/panorama_0.png",
+    "raichi-source/public/art/panoramas/1.21/panorama_1.png",
+    "raichi-source/public/art/panoramas/1.21/panorama_2.png",
+    "raichi-source/public/art/panoramas/1.21/panorama_3.png",
+    "raichi-source/public/art/panoramas/1.21/panorama_4.png",
+    "raichi-source/public/art/panoramas/1.21/panorama_5.png",
+    "raichi-source/public/art/panoramas/26.1/panorama_0.png",
+    "raichi-source/public/art/panoramas/26.1/panorama_1.png",
+    "raichi-source/public/art/panoramas/26.1/panorama_2.png",
+    "raichi-source/public/art/panoramas/26.1/panorama_3.png",
+    "raichi-source/public/art/panoramas/26.1/panorama_4.png",
+    "raichi-source/public/art/panoramas/26.1/panorama_5.png",
+    "raichi-source/public/art/panoramas/26.2/panorama_0.png",
+    "raichi-source/public/art/panoramas/26.2/panorama_1.png",
+    "raichi-source/public/art/panoramas/26.2/panorama_2.png",
+    "raichi-source/public/art/panoramas/26.2/panorama_3.png",
+    "raichi-source/public/art/panoramas/26.2/panorama_4.png",
+    "raichi-source/public/art/panoramas/26.2/panorama_5.png",
+    "raichi-source/public/art/panoramas/26.3/panorama_0.png",
+    "raichi-source/public/art/panoramas/26.3/panorama_1.png",
+    "raichi-source/public/art/panoramas/26.3/panorama_2.png",
+    "raichi-source/public/art/panoramas/26.3/panorama_3.png",
+    "raichi-source/public/art/panoramas/26.3/panorama_4.png",
+    "raichi-source/public/art/panoramas/26.3/panorama_5.png",
+    "native-client/src/client/resources/assets/raichi/textures/ui/studio-landscape.png",
+    "native-client-1.21.9-candidate/src/client/resources/assets/raichi/textures/ui/studio-landscape.png",
+    "raichi-source/public/skinviewer/default-skin.png"
+  ],
+  "sourceRoots": [
+    "native-client",
+    "native-client-1.16.1",
+    "native-client-1.21.9-candidate",
+    "native-client-26.3"
+  ]
+}

@@ -1,0 +1,17 @@
+/* Shared timing keeps page movement and direct-control feedback consistent. */
+:root { --fast:140ms; --normal:220ms; --ease:cubic-bezier(.22,1,.36,1); }
+.page { animation:raichi-page-settle 220ms var(--ease) both; }
+.button,.icon-button,.nav-item,.profile-card { transition-timing-function:var(--ease); }
+@keyframes raichi-page-settle { from { opacity:.95; transform:translateY(7px); } to { opacity:1; transform:none; } }
+.reduce-motion .page,.animations-off .page { animation:none!important; }
+.home-player-stage .player-greeting{position:absolute;z-index:4;bottom:60px;left:4%;right:4%;max-width:240px;margin:auto;padding:12px 16px;border:1px solid #ffffff24;border-radius:16px;background:#171829ed;color:#f5f3ff;box-shadow:0 8px 28px #09091840;font-size:13px;line-height:1.5;text-align:center;opacity:0;transform:translateY(5px);transition:opacity 220ms var(--ease),transform 220ms var(--ease);pointer-events:none}
+.home-player-stage .player-greeting.visible{opacity:1;transform:none}
+.home-player-stage .player-greet{position:absolute;z-index:5;bottom:14px;left:50%;transform:translateX(-50%);padding:7px 14px;background:#181927d9;color:#e4dff7;border:1px solid #ffffff26;border-radius:999px;font:inherit;font-size:12px;cursor:pointer}
+.home-player-stage .player-greet:hover{background:#382c50;color:#fff}
+.home-player-stage .player-greet:focus-visible{outline:2px solid #c6a1ff;outline-offset:3px}
+.reduce-motion .player-greeting,.animations-off .player-greeting{transition:none}
+@media(prefers-reduced-motion:reduce) {
+  :root { --fast:0ms; --normal:0ms; }
+  .page { animation:none!important; }
+  .player-greeting{transition:none!important}
+}

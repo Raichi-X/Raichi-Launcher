@@ -1,0 +1,13 @@
+.portable-profile-review{display:grid;gap:8px;margin-top:18px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.portable-profile-review p{margin:0}
+.portable-profile-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 10px}
+.portable-profile-summary strong{font-size:13px}
+.portable-profile-intro{margin-bottom:14px!important}
+.portable-profile-note{margin-top:14px!important}
+.portable-profile-files{display:grid;gap:5px;max-height:250px;overflow:auto;padding-right:8px;margin-bottom:14px}
+.portable-profile-files label{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;cursor:pointer}
+.portable-profile-files label:has(input:checked){background:color-mix(in srgb,var(--accent) 8%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.portable-profile-files input{width:17px;height:17px;flex:0 0 auto;accent-color:var(--accent)}
+.portable-profile-files label>span{display:grid;gap:3px;min-width:0}
+.portable-profile-files strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;font-size:12px}
+.portable-profile-files small{color:var(--muted);font-size:11px}

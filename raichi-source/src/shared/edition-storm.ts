@@ -1,0 +1,9 @@
+export const EDITION_STORM_MS=1850;
+const svgUrl=(source:string)=>`url("data:image/svg+xml,${encodeURIComponent(source)}")`;
+/** A soft, uneven UI matte, without remote or generated raster artwork. */
+export function editionStormMask(reverse=false,inverse=false){
+  return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" width="3072" height="1024" viewBox="0 0 3072 1024" preserveAspectRatio="none"><defs><filter id="edge" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".009 .006" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="100" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.5"/></filter></defs>${inverse?'<rect width="3072" height="1024" fill="white"/>':''}<g ${reverse?'transform="translate(3072 0) scale(-1 1)"':''}><path fill="${inverse?'black':'white'}" filter="url(#edge)" d="M-300-300H1535C1690-90 1390 70 1545 185S1725 380 1500 500 1395 680 1580 790 1650 970 1500 1324H-300Z"/></g></svg>`);
+}
+export function editionStormCloud(seed:number){
+  return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900"><defs><radialGradient id="fade"><stop stop-color="white"/><stop offset=".4" stop-color="white"/><stop offset=".75" stop-color="white" stop-opacity=".55"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="soft"><ellipse cx="450" cy="450" rx="440" ry="450" fill="url(#fade)"/></mask><filter id="dust" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".007" numOctaves="3" seed="${seed}"/><feColorMatrix values=".65 0 0 0 .20 .55 0 0 0 .16 .45 0 0 0 .12 0 0 0 0 1"/><feGaussianBlur stdDeviation="1.5"/></filter></defs><g mask="url(#soft)"><rect width="900" height="900" filter="url(#dust)"/></g></svg>`);
+}

@@ -1,0 +1,7 @@
+import {promises as fs} from 'node:fs';import path from 'node:path';
+const release=await fetch('https://api.github.com/repos/ggml-org/llama.cpp/releases/latest',{headers:{'User-Agent':'Raichi-local-AI-source-audit'},signal:AbortSignal.timeout(30000)}).then(async r=>{if(!r.ok)throw Error('Official release '+r.status);return r.json();});
+const model=await fetch('https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct-GGUF?blobs=true',{signal:AbortSignal.timeout(30000)}).then(async r=>{if(!r.ok)throw Error('Official model '+r.status);return r.json();});
+const releases=await fetch('https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=12',{headers:{'User-Agent':'Raichi-local-AI-source-audit'}}).then(r=>r.json());
+const selected=releases.find(r=>(r.assets??[]).some(a=>/win-cpu-x64.*\.zip$/i.test(a.name)))??release;
+const result={latest:{tag:release.tag_name,names:release.assets.map(a=>a.name)},runtime:{tag:selected.tag_name,published:selected.published_at,assets:selected.assets.filter(a=>/win|windows/i.test(a.name)).map(a=>({name:a.name,url:a.browser_download_url,bytes:a.size,digest:a.digest}))},model:{repository:model.id,revision:model.sha,files:model.siblings.filter(x=>/q4_k_m\.gguf$/i.test(x.rfilename)).map(x=>({file:x.rfilename,...x.lfs}))}};
+await fs.writeFile(path.resolve('../verification/local-ai-sources.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));

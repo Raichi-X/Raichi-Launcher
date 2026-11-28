@@ -1,0 +1,6 @@
+import{translateUi as tr}from'../state/locale';
+import type {Preferences} from '../shared/contracts';
+import {Toggle} from './ui';
+export function WindowPolicySettings({preferences,onChange}:{preferences:Preferences;onChange:(fields:Pick<Partial<Preferences>,'gameWindowBehavior'|'focusLauncherAfterGame'>)=>void}){
+  return <div className="panel"><div className="setting-row"><div><strong>{tr("When Minecraft opens")}</strong><p>Apply after the game window is visible. The launcher returns when your games close.</p></div><select aria-label={tr("When Minecraft opens")} value={preferences.gameWindowBehavior} onChange={event=>onChange({gameWindowBehavior:event.target.value as Preferences['gameWindowBehavior']})}><option value="hide">{tr("Hide launcher")}</option><option value="minimize">{tr("Minimize to taskbar")}</option><option value="keep">{tr("Keep launcher open")}</option></select></div><Toggle label={tr("Focus launcher after playing")} description="Bring Raichi to the front when it restores. Turn off to leave your current app in front." value={preferences.focusLauncherAfterGame} onChange={value=>onChange({focusLauncherAfterGame:value})}/><div className="inline-info">You can reopen Raichi while Minecraft is running to switch profiles, edit settings or start another game.</div></div>;
+}

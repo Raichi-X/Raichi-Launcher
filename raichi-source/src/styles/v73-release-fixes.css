@@ -1,0 +1,17 @@
+/* Recent profile art stays full color; only the title edge gets a soft contrast fade. */
+.home-recent-grid .profile-cover{position:relative;overflow:hidden;background:#101116}
+.home-recent-grid .profile-cover::before{display:none!important}
+.home-recent-grid .profile-cover::after{inset:44% 0 0!important;background:linear-gradient(180deg,transparent 0%,#090a1230 50%,#090a12d9 100%)!important;transform:none!important}
+.home-recent-grid .profile-cover-image{filter:none!important;mix-blend-mode:normal!important;opacity:1!important;object-fit:cover!important;object-position:center 48%}
+.home-recent-grid .profile-cover-version,.home-recent-grid .profile-cover-caption{text-shadow:0 1px 7px #080910b8}
+
+/* Profile content pages accept native file drops as well as picker imports. */
+.tab-page{position:relative;min-height:240px;border-radius:14px;transition:outline-color 150ms ease,background-color 150ms ease}
+.tab-page.is-file-drop-active{outline:1px dashed color-mix(in srgb,var(--accent) 78%,white 22%);outline-offset:5px;background:color-mix(in srgb,var(--accent) 3%,transparent)}
+.content-drop-overlay{position:absolute;z-index:20;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;min-height:240px;padding:24px;border:1px solid color-mix(in srgb,var(--accent) 46%,transparent);border-radius:14px;background:color-mix(in srgb,#11131b 82%,var(--accent) 18%);box-shadow:0 18px 54px #0007;backdrop-filter:blur(10px);color:var(--text);text-align:center;pointer-events:none;animation:content-drop-in 140ms ease-out both}
+.content-drop-overlay>svg{color:var(--accent);filter:drop-shadow(0 4px 14px color-mix(in srgb,var(--accent) 35%,transparent))}
+.content-drop-overlay strong{font-size:15px;font-weight:700;letter-spacing:.01em}
+.content-drop-overlay span{max-width:420px;color:var(--muted);font-size:12px;line-height:1.5}
+.content-drop-hint{flex:none;color:var(--faint);font-size:10px;white-space:nowrap}
+@keyframes content-drop-in{from{opacity:0;transform:translateY(4px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.tab-page,.content-drop-overlay{transition:none;animation:none}}

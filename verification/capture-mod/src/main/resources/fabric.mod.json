@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "raichi-visual-verification-only",
+  "version": "0.0.0-verification-only",
+  "name": "Raichi local visual verification only",
+  "environment": "client",
+  "entrypoints": { "client": ["work.verification.NativeCaptureClient"] },
+  "mixins": ["raichi-visual-checks.mixins.json"],
+  "depends": { "fabricloader": ">=0.18.0", "minecraft": "=1.21.11", "java": ">=21", "fabric-api": "*", "raichi-client": "*" }
+}

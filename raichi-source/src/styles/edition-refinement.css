@@ -1,0 +1,17 @@
+.viewport { view-transition-name: edition-content; }
+.page-navigation { view-transition-name: edition-navigation; }
+.edition-viewport > .page { animation: none !important; }
+::view-transition-group(root) { animation-duration: 0s; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(edition-content), ::view-transition-group(edition-navigation) { animation-duration: 280ms; animation-timing-function: cubic-bezier(.22,1,.36,1); }
+::view-transition-old(edition-content) { animation: edition-away 150ms ease-out both; mix-blend-mode: normal; }
+::view-transition-new(edition-content) { animation: edition-arrive 280ms cubic-bezier(.22,1,.36,1) both; mix-blend-mode: normal; }
+::view-transition-old(edition-navigation) { animation: edition-away 120ms ease-out both; mix-blend-mode: normal; }
+::view-transition-new(edition-navigation) { animation: edition-nav-arrive 240ms cubic-bezier(.22,1,.36,1) both; mix-blend-mode: normal; }
+@keyframes edition-away { to { opacity: 0; } }
+@keyframes edition-arrive { from { opacity: 0; transform: translateY(10px) scale(.995); } to { opacity: 1; transform: none; } }
+@keyframes edition-nav-arrive { from { opacity: 0; transform: translateX(-5px); } to { opacity: 1; transform: none; } }
+html[data-edition-target="bedrock"]::view-transition-new(edition-content) { animation-name: edition-bedrock-arrive; }
+@keyframes edition-bedrock-arrive { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*) { animation-duration: 0s !important; } }
+

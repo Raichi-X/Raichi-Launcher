@@ -1,0 +1,50 @@
+import {build} from 'esbuild';
+import {createRequire} from 'node:module';
+import {promises as fs} from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+
+const verification=path.resolve('../verification');await fs.mkdir(verification,{recursive:true});
+const fixture=await fs.mkdtemp(path.join(verification,'bedrock-launch-v68-'));
+const backend=path.join(fixture,'bedrock.cjs');
+await build({entryPoints:['electron/bedrock.ts'],bundle:true,platform:'node',format:'cjs',outfile:backend});
+const require=createRequire(import.meta.url),{BedrockService,bedrockHelpLinks}=require(backend),passed=[];
+const check=(condition,message)=>{assert.ok(condition,message);passed.push(message);};
+const make=async(name,query)=>{const service=new BedrockService(path.join(fixture,name,'data'),path.join(fixture,name,'local'),path.join(fixture,name,'roaming'),query);await service.initialize();return service;};
+let installation={installed:true,version:'fixture-version'},failQuery=false,queries=0;
+const service=await make('installed',async()=>{queries++;if(failQuery)throw new Error('Fixture local query unavailable');return installation;});
+let state=await service.status();
+check(state.installed&&state.installationState==='installed'&&state.licenseState==='unverified','A detected Windows installation is reported separately from unverified ownership.');
+check(!/ready|owned|premium activated/i.test(state.message),'Installation detection does not claim the full license is verified.');
+let activations=0;const launchService=new BedrockService(path.join(fixture,'launch','data'),path.join(fixture,'launch','local'),path.join(fixture,'launch','roaming'),async()=>installation,async()=>{activations++;return{method:'appx',processId:42,appId:'Microsoft.MinecraftUWP_8wekyb3d8bbwe!Game',packageVersion:'fixture'};});await launchService.initialize();check((await launchService.launch()).processId===42&&activations===1,'An installed game delegates once to the Appx activation helper and returns its actual receipt.');installation={installed:false};await assert.rejects(()=>launchService.launch(),/not detected/);check(activations===1,'A known absent game cannot reach the activation helper.');installation={installed:true,version:'fixture-version'};const checked=state.installationChecked;failQuery=true;state=await service.status();
+check(state.installed&&state.queryFailed&&state.installationState==='installed'&&state.installationChecked===checked,'A later failed local check preserves the last detected installation and its original check time.');
+await service.requireInstalled();passed.push('The previously detected Windows game remains launchable when the local refresh fails.');
+failQuery=false;installation={installed:false};state=await service.status();
+check(!state.installed&&state.installationState==='not-detected'&&state.licenseState==='unverified','A successful not-installed result replaces stale installation information without asserting the game is unowned.');
+await assert.rejects(()=>service.requireInstalled(),/not detected/);passed.push('A known absent installation is rejected by the launch guard.');
+const unknown=await make('unknown',async()=>{throw new Error('Fixture check unavailable');});state=await unknown.status();
+check(!state.installed&&state.queryFailed&&state.installationState==='unknown'&&state.licenseState==='unverified','A first failed check is unknown rather than locked or unowned.');
+await assert.rejects(()=>unknown.requireInstalled(),/could not check/);passed.push('An unknown installation gives a check error rather than opening a different game.');
+let resolveQuery;queries=0;const serial=await make('pending',()=>{queries++;return new Promise(resolve=>resolveQuery=resolve);});
+const one=serial.status(),two=serial.status();resolveQuery({installed:true});await Promise.all([one,two]);
+check(one===two&&queries===1,'Concurrent status requests share one Windows installation query.');
+
+const dispatcher=path.join(fixture,'dispatcher.cjs');
+await build({entryPoints:['electron/main.ts'],bundle:true,platform:'node',format:'cjs',outfile:dispatcher,plugins:[{name:'isolated-bedrock-dispatcher',setup(build){
+  build.onResolve({filter:/^electron$/},()=>({path:'electron',namespace:'fixture'}));
+  build.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:`export const app={getVersion:()=>"fixture",getPath:()=>${JSON.stringify(fixture)},setPath(){},whenReady:()=>new Promise(()=>{}),on(){}};export const protocol={registerSchemesAsPrivileged(){}};export const BrowserWindow=class{},Tray=class{};export const Menu={},nativeImage={};export const ipcMain={};export const net={};export const screen={};export const desktopCapturer={};export const session={};export const dialog={};export const safeStorage={};export const shell={openExternal:async url=>{globalThis.__bedrockOpened.push(url);}};`,loader:'js'}));
+  build.onLoad({filter:/[\\/]electron[\\/]main\.ts$/},async args=>({contents:await fs.readFile(args.path,'utf8')+'\nexport function bedrockFixtureDispatcher(service:any){bedrock=service;return request;}',loader:'ts'}));
+}}]});
+const {bedrockFixtureDispatcher}=require(dispatcher);globalThis.__bedrockOpened=[];
+let guarded=0;const dispatch=bedrockFixtureDispatcher({launch:async()=>{guarded++;}});
+await dispatch('bedrock:launch',undefined);
+check(guarded===1&&globalThis.__bedrockOpened.length===0,'The Windows launch route delegates to the verified installed-app activation service.');
+for(const topic of ['trial','offline']){await dispatch('bedrock:help',topic);check(globalThis.__bedrockOpened.at(-1)===bedrockHelpLinks[topic],`The ${topic} help action opens only its fixed official source.`);}
+const before=globalThis.__bedrockOpened.length;
+for(const topic of ['https://untrusted.invalid','__proto__','constructor',null])await assert.rejects(()=>dispatch('bedrock:help',topic),/Choose a Bedrock help topic/);
+check(globalThis.__bedrockOpened.length===before,'Unknown help keys and injected addresses never reach the system browser.');
+const guardedDispatch=bedrockFixtureDispatcher({launch:async()=>{throw new Error('Installation unavailable');}});
+await assert.rejects(()=>guardedDispatch('bedrock:launch',undefined),/Installation unavailable/);
+check(globalThis.__bedrockOpened.length===before,'A failed Windows activation never opens an alternate protocol.');
+const report={result:'PASS',checks:passed.length,passed,fixtureDirectory:fixture,scope:'Real BedrockService and production dispatcher with isolated folders, local-query fixtures and a recorded system opener. No Minecraft game, account sign-in, entitlement changes, purchase or emulator execution.'};
+await fs.writeFile(path.join(verification,'bedrock-launch-v68.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

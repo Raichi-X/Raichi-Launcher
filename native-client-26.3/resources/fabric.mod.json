@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "raichi-client",
+  "version": "0.4.0-hud-mc26.3",
+  "name": "Raichi HUD",
+  "description": "FPS, coordinates, native armor/effects, local Skin Studio synchronization and HUD settings for Minecraft 26.3.",
+  "environment": "client",
+  "entrypoints": {"client": ["in.raichi.client.next.RaichiHud"]},
+  "mixins": ["raichi-next.client.mixins.json"],
+  "jars": [{"file": "META-INF/jars/fabric-api-26.3.jar"}],
+  "depends": {"minecraft": "=26.3", "fabricloader": ">=0.19.3", "java": ">=25", "fabric-api": "*"}
+}

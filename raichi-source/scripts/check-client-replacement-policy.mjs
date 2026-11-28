@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {clientArtifactIdentity} from './client-artifact-policy.mjs';
+const first={minecraft:'26.3',sha256:'a'.repeat(64)},second={minecraft:'26.3',sha256:'b'.repeat(64)};
+const original={...first,...clientArtifactIdentity(first)};
+assert.equal(original.filename,'raichi-client-26.3.jar');
+assert.throws(()=>clientArtifactIdentity(second,original),/Review that replacement separately/);
+const replacement=clientArtifactIdentity(second,original,true);
+assert.notEqual(replacement.file,original.file);
+assert.equal(replacement.filename,'raichi-client-26.3-bbbbbbbbbbbbbbbb.jar');
+assert.equal(clientArtifactIdentity(second,{...second,...replacement},true).file,replacement.file);
+assert.equal(clientArtifactIdentity(first,original,true).unchanged,true);
+assert.throws(()=>clientArtifactIdentity({...first,minecraft:'../bad'}),/Invalid/);
+assert.throws(()=>clientArtifactIdentity({...first,sha256:'bad'}),/Invalid/);
+console.log(JSON.stringify({status:'PASS',checks:8,scope:'Exact candidate identity, explicit replacement eligibility and immutable artifact paths. This is not a gameplay receipt.'}));

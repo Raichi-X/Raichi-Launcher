@@ -1,0 +1,10 @@
+import {createHash} from 'node:crypto';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import path from 'node:path';
+const require=createRequire(import.meta.url);
+const origin=path.join(path.dirname(require.resolve('skinview3d/package.json')),'bundles/skinview3d.bundle.js');
+const bytes=await readFile(origin);
+if(createHash('sha256').update(bytes).digest('hex')!=='e2a60ce607f2169e24b18bfd6e5214113b66f30d92e23f9a021ebbd4b21c08d3')throw Error('Unexpected upstream skinview3d bundle; review the dependency.');
+await mkdir('public/skinviewer',{recursive:true});
+await writeFile('public/skinviewer/skinview3d.bundle.js',bytes);

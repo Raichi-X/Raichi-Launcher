@@ -1,0 +1,12 @@
+{
+  "scope": "Public source-only folder, including code, licensed assets, build configuration, tests, documentation and hidden GitHub files",
+  "filesIncludingManifest": 2199,
+  "codeAndBuildSourceFiles": 1387,
+  "javaFiles": 822,
+  "launcherFrontendBackendAndSharedFiles": 306,
+  "generatedExecutablesIncluded": 0,
+  "compiledGameModJarsIncluded": 0,
+  "privateServiceOriginsIncluded": 0,
+  "dependencyTreesIncluded": 0,
+  "gitIgnoredDeliverableFiles": 0
+}

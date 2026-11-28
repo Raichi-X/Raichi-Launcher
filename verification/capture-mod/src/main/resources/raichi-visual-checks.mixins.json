@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "work.verification.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "FirstPersonSkinObservationMixin",
+    "RecoveryConnectionObservationMixin",
+    "TitlePointerFixtureMixin",
+    "TitleSkinSubmissionObservationMixin",
+    "HurtColorSubmissionObservationMixin",
+    "MouseHandlerInputAccess"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

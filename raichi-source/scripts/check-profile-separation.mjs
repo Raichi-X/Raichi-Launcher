@@ -1,0 +1,61 @@
+import {build} from 'esbuild';
+import {createRequire} from 'node:module';
+import {promises as fs} from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+
+const verification=path.resolve('../verification');await fs.mkdir(verification,{recursive:true});
+const fixture=await fs.mkdtemp(path.join(verification,'profile-separation-')),module=path.join(fixture,'services.cjs');
+await build({stdin:{contents:"export{Repository}from'./electron/repository';export{SharedControls}from'./electron/game/shared-controls';export{ProfileDirectoryService}from'./electron/profile-directory';export{ContentTransfer}from'./electron/content/transfer';",resolveDir:process.cwd(),loader:'ts'},bundle:true,format:'cjs',platform:'node',outfile:module,logLevel:'silent'});
+const {Repository,SharedControls,ProfileDirectoryService,ContentTransfer}=createRequire(import.meta.url)(module),repositories=[],passed=[];
+const check=(value,label)=>{assert.ok(value,label);passed.push(label);};
+const absent=file=>fs.lstat(file).then(()=>false,error=>{if(error.code==='ENOENT')return true;throw error;});
+async function repository(name){const root=path.join(fixture,name),value=new Repository(path.join(root,'data'),path.join(root,'local'),path.join(root,'roaming'),()=>{});repositories.push(value);await value.initialize();return value;}
+try{
+  const repo=await repository('library'),linked=repo.snapshot().preferences.linkedDirectory;
+  await fs.mkdir(path.join(linked,'mods'),{recursive:true});await fs.writeFile(path.join(linked,'mods','existing-fabric.jar'),'original shared mod');await fs.writeFile(path.join(linked,'options.txt'),'key_key.forward:key.keyboard.i\nfov:0.8\n');
+  const shared=await repo.create({name:'Use existing library',version:'1.21.11',loader:'fabric',shared:true,playerName:'FixturePlayer'}),secondShared=await repo.create({name:'Another linked setup',version:'1.21.11',loader:'vanilla',shared:true,playerName:'FixturePlayer'});
+  check(shared.gameDirectory===linked&&secondShared.gameDirectory===linked&&shared.shareContent===true&&!shared.privateContent&&!shared.independentSettings,'Explicit shared creation keeps using the existing linked Minecraft library.');
+  const speedrun=await repo.create({name:'Speedrun',version:'1.16.1',loader:'vanilla',shared:true,playerName:'FixturePlayer'});
+  const folders=new ProfileDirectoryService(repo,operation=>operation(),()=>{throw Error('Separate must not open a picker.');});
+  const reviewed=await folders.review({profileId:speedrun.id,mode:'separate'});
+  const expected=path.join(repo.directory,'profiles','1.16.1','vanilla',speedrun.folderName);
+  check(reviewed.source===linked&&reviewed.destination===expected&&reviewed.files===0&&reviewed.worlds===0&&await absent(expected)&&repo.profile(speedrun.id).gameDirectory===linked,'A linked older Vanilla profile shows the version folder and zero files before any folder or binding changes.');
+  await fs.mkdir(expected,{recursive:true});
+  const protectedFile=path.join(expected,'keep.txt');await fs.writeFile(protectedFile,'Keep existing destination');
+  await assert.rejects(()=>folders.apply({ticket:reviewed.ticket}),/already exists/);
+  check(repo.profile(speedrun.id).gameDirectory===linked&&await fs.readFile(protectedFile,'utf8')==='Keep existing destination','A destination that appears after review keeps its files and original profile binding.');
+  await fs.unlink(protectedFile);await fs.rmdir(expected);
+  const result=await folders.apply({ticket:reviewed.ticket}),separated=repo.profile(speedrun.id);
+  check(result.directory===expected&&separated.gameDirectory===expected&&separated.privateContent&&separated.independentSettings&&!separated.shareContent&&separated.previousSharedDirectory===linked&&(await fs.readdir(expected)).length===0,'Separating an existing profile creates an empty folder and records its previous shared library for compatible transfer.');
+  check(repo.profile(shared.id).gameDirectory===linked&&repo.profile(secondShared.id).gameDirectory===linked&&await fs.readFile(path.join(linked,'mods','existing-fabric.jar'),'utf8')==='original shared mod','Separate profile leaves the other linked profiles and original mod bytes intact.');
+  const transfer=new ContentTransfer(repo,{hashes:async()=>({})},{planBatch:()=>{throw Error('Unknown files must not generate an install plan.');}});
+  const previous=await transfer.review({source:'previous',targetProfileId:speedrun.id,kinds:['mods']});
+  check(previous.sourceName==='Previous shared folder'&&previous.omitted[0]?.file==='existing-fabric.jar'&&!previous.plan&&(await fs.readdir(expected)).length===0,'The retained library can be reviewed by identity without adding a duplicate source profile or copying an incompatible mod.');
+  const privateProfile=await repo.create({name:'Separate setup',version:'1.20.1',loader:'forge',shared:false,playerName:'FixturePlayer'}),anotherPrivate=await repo.create({name:'Separate setup',version:'1.21.11',loader:'fabric',shared:false,playerName:'FixturePlayer'});
+  check(privateProfile.gameDirectory===path.join(repo.directory,'profiles','1.20.1','forge',privateProfile.folderName)&&/^[a-f0-9]{32}$/.test(privateProfile.folderName),'A separate profile receives a readable version/loader root and unique owned profile directory.');
+  check(privateProfile.privateContent===true&&privateProfile.independentSettings===true&&privateProfile.shareContent===false,'Separate creation records independent content and settings together.');
+  check(privateProfile.gameDirectory!==anotherPrivate.gameDirectory&&(await fs.readdir(privateProfile.gameDirectory)).join(',')==='options.txt'&&(await fs.readdir(anotherPrivate.gameDirectory)).join(',')==='options.txt','Separate profiles inherit saved settings and keep independent folders even when their names match.');
+  check(await fs.readFile(path.join(linked,'mods','existing-fabric.jar'),'utf8')==='original shared mod'&&await absent(path.join(privateProfile.gameDirectory,'mods','existing-fabric.jar')),'Creating a separate profile preserves the linked library without copying its existing mods.');
+  await fs.mkdir(path.join(privateProfile.gameDirectory,'mods'));await fs.writeFile(path.join(privateProfile.gameDirectory,'mods','forge-only.jar'),'separate forge mod');await fs.writeFile(path.join(privateProfile.gameDirectory,'options.txt'),'key_key.forward:key.keyboard.w\nfov:0.6\n');
+  check((await repo.entries(privateProfile.id,'mods')).map(row=>row.name).join(',')==='forge-only.jar'&&(await repo.entries(shared.id,'mods')).map(row=>row.name).join(',')==='existing-fabric.jar','Each profile inventory reads only its selected game directory.');
+  check((await repo.launchContentCheck(anotherPrivate.id)).hasAnyMods===false&&(await repo.launchContentCheck(shared.id)).hasAnyMods===true,'The new empty setup does not inherit another profile’s mod-review requirement.');
+  const controls=new SharedControls(repo.directory,()=>repo.snapshot().preferences.linkedDirectory);await controls.beforeLaunch(secondShared);await controls.afterExit(secondShared);
+  await controls.beforeLaunch(privateProfile);await controls.afterExit(privateProfile);
+  check((await fs.readFile(path.join(linked,'options.txt'),'utf8')).includes('key_key.forward:key.keyboard.i\nfov:0.8')&&(await fs.readFile(path.join(privateProfile.gameDirectory,'options.txt'),'utf8')).includes('key_key.forward:key.keyboard.i\nfov:0.6'),'Separate profiles receive shared keybinds while keeping different FOV settings.');
+  const nextLinked=path.join(fixture,'new-linked-library');await repo.chooseDirectory(nextLinked);
+  check(repo.profile(shared.id).gameDirectory===nextLinked&&repo.profile(secondShared.id).gameDirectory===nextLinked&&repo.profile(privateProfile.id).gameDirectory===privateProfile.gameDirectory,'Changing the default linked library updates shared profiles while leaving separate folders in place.');
+  const reopened=new Repository(repo.directory,repo.local,repo.roaming,()=>{});repositories.push(reopened);await reopened.initialize();
+  check(reopened.profile(speedrun.id).gameDirectory===expected&&reopened.profile(speedrun.id).previousSharedDirectory===linked,'An existing profile remains independent and retains its original source after restart and a linked-library change.');
+  check(reopened.profile(privateProfile.id).gameDirectory===privateProfile.gameDirectory&&reopened.profile(privateProfile.id).privateContent&&reopened.profile(privateProfile.id).independentSettings&&!reopened.profile(privateProfile.id).shareContent,'Independent profile flags and folder binding survive repository restart.');
+  check(await absent(path.join(nextLinked,'mods','forge-only.jar'))&&await fs.readFile(path.join(privateProfile.gameDirectory,'mods','forge-only.jar'),'utf8')==='separate forge mod','Restart migration never merges an explicitly separate setup into the linked library.');
+  await reopened.setProfileDirectory(privateProfile.id,privateProfile.gameDirectory,nextLinked,false);
+  check(reopened.profile(privateProfile.id).gameDirectory===nextLinked&&!reopened.profile(privateProfile.id).privateContent&&!reopened.profile(privateProfile.id).independentSettings&&await fs.readFile(path.join(privateProfile.gameDirectory,'mods','forge-only.jar'),'utf8')==='separate forge mod','The existing explicit folder-reconnect operation can rejoin the linked library while preserving the former separate folder.');
+  const invalid=await repository('invalid-owned-root');await fs.writeFile(path.join(invalid.directory,'profiles'),'preserve this file');const before=invalid.snapshot().profiles.length;
+  await assert.rejects(()=>invalid.create({name:'Refuse invalid root',version:'1.21.11',loader:'fabric',shared:false,playerName:'FixturePlayer'}),/without symbolic links or junctions/);
+  check(invalid.snapshot().profiles.length===before&&await fs.readFile(path.join(invalid.directory,'profiles'),'utf8')==='preserve this file','A non-directory owned profile root rejects creation without altering metadata or existing files.');
+  assert.throws(()=>repo.create({name:'Invalid shared choice',version:'1.21.11',loader:'vanilla',shared:'false',playerName:'FixturePlayer'}),/valid profile/);passed.push('The isolation selection must be an explicit Boolean.');
+  const report={result:'PASS',checks:passed.length,passed,scope:'Real Repository and SharedControls with isolated local fixtures. No live Minecraft, player folders or network.'};await fs.writeFile(path.join(verification,'profile-separation.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+}finally{
+  for(const repo of repositories)repo.close();if(path.dirname(fixture)!==verification||!path.basename(fixture).startsWith('profile-separation-'))throw Error('Unexpected fixture cleanup path.');await fs.rm(fixture,{recursive:true,force:true});
+}

@@ -1,0 +1,16 @@
+import {spawn} from 'node:child_process';
+import path from 'node:path';
+import {plainWorldPath} from './world-paths';
+import {gameEnvironment} from './game/launch-extras';
+export function assertRecoveryPlatform(...paths:string[]){
+ if(process.platform!=='win32')throw Error('Safe local recovery currently requires Windows file-lock support.');
+ for(const value of paths)if(typeof value!=='string'||!path.isAbsolute(value)||!/^[a-z]:[\\/]/i.test(value)||value.length>4096||/[\x00-\x1f]/.test(value))throw Error('Recovery requires regular local drive paths.');
+}
+/** Same-volume Windows rename with no REPLACE_EXISTING flag: a raced file/dir is never replaced. */
+export async function moveRecoveryItem(source:string,destination:string):Promise<void>{
+ assertRecoveryPlatform(source,destination);
+ if(path.parse(source).root.toLowerCase()!==path.parse(destination).root.toLowerCase())throw Error('Recovery must stay on the same local drive.');
+ await plainWorldPath(source);const parent=await plainWorldPath(path.dirname(destination));if(!parent.isDirectory())throw Error('The recovery destination is not a regular folder.');
+ const script=String.raw`$ErrorActionPreference='Stop';try{Add-Type -TypeDefinition 'using System;using System.Runtime.InteropServices;public static class RaichiRecoveryMove{[DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true,ExactSpelling=true)]private static extern bool MoveFileExW(string a,string b,uint flags);public static int Move(string a,string b){return MoveFileExW(@"\\?\"+a,@"\\?\"+b,8u)?0:Marshal.GetLastWin32Error();}}';$source=[Console]::ReadLine();$target=[Console]::ReadLine();$result=[RaichiRecoveryMove]::Move($source,$target);if($result -eq 0){[Console]::WriteLine('RAICHI_RECOVERY_MOVED');exit 0}else{[Console]::WriteLine('RAICHI_RECOVERY_ERROR:'+$result);exit 2}}catch{[Console]::WriteLine('RAICHI_RECOVERY_ERROR:0');exit 3}`;
+ await new Promise<void>((resolve,reject)=>{let output='',settled=false;const child=spawn('powershell.exe',['-NoLogo','-NoProfile','-NonInteractive','-Command',script],{windowsHide:true,env:gameEnvironment(),stdio:['pipe','pipe','pipe']}),timer=setTimeout(()=>{child.kill();finish(Error('The recovery move did not finish in time. Check Recovery before retrying.'));},12000);function finish(error?:Error){if(settled)return;settled=true;clearTimeout(timer);error?reject(error):resolve();}child.stdout.on('data',chunk=>output=(output+chunk.toString()).slice(-512));child.stderr.on('data',()=>{});child.once('error',()=>finish(Error('Windows recovery could not start. No existing destination was replaced.')));child.stdin.on('error',()=>{});child.once('close',code=>{if(code===0&&output.includes('RAICHI_RECOVERY_MOVED')){finish();return;}const value=Number(/RAICHI_RECOVERY_ERROR:(\d+)/.exec(output)?.[1]),error=Error([80,183].includes(value)?'An item already exists at the recovery destination. Nothing was replaced.':'This item could not be moved. Close Minecraft and any editor using it, then retry. Nothing at the destination was replaced.');Object.assign(error,{code:[80,183].includes(value)?'EEXIST':[5,32,33].includes(value)?'EBUSY':'ERECOVERY',windowsCode:value});finish(error);});child.stdin.end(source+'\n'+destination+'\n');});
+}

@@ -1,0 +1,12 @@
+.external-launcher-import .setting-row strong{display:flex;align-items:center;gap:9px}
+.external-import-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 20px}
+.external-import-methods button{text-align:left;display:flex;flex-direction:column;gap:7px;min-height:84px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);cursor:pointer}
+.external-import-methods button.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,var(--surface))}
+.external-import-methods button span{font-size:12px;color:var(--muted);line-height:1.5}
+.external-import-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.external-import-fields input,.external-import-fields select{width:100%;min-width:0}
+.external-import-action,.external-import-selection{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:12px 0}
+.external-import-action p{max-width:65%;margin:0;line-height:1.65}
+.external-import-selection{margin-top:20px}
+.external-launcher-import small{display:block;margin-top:5px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.external-import-methods,.external-import-fields{grid-template-columns:1fr}.external-import-action{align-items:stretch;flex-direction:column}.external-import-action p{max-width:none}}

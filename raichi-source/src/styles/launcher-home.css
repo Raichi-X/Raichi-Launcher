@@ -1,0 +1,70 @@
+.edition-home-heading > .page-heading {
+  min-block-size: 96px;
+  margin-bottom: 24px;
+  align-items: center;
+}
+.edition-home-hero.launchpad-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-block-size: 448px;
+  margin: 0;
+}
+.edition-home-hero .home-hero-copy {
+  align-self: center;
+  box-sizing: border-box;
+  z-index: 3;
+  min-width: 0;
+  width: min(62.5%, 760px);
+  max-width: none;
+  padding: clamp(28px, 3.2vw, 46px);
+}
+.edition-home-hero .home-hero-copy h2 {
+  margin: 0;
+  font-size: clamp(30px, 3.8vw, 48px);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+.edition-home-hero .hero-actions .button { min-block-size: 42px; }
+.edition-home-hero .home-hero-player { width: 35%; right: 2.5%; top: 12px; bottom: 12px; filter: none; }
+.edition-home-hero.bedrock-home-hero { margin-bottom: 24px; }
+.raichi-java-home .home-hero-copy { gap: 0; }
+.raichi-java-home .home-hero-kicker { margin: 0 0 7px; text-transform: uppercase; }
+.raichi-java-home .home-hero-copy .home-game-caption { margin: 8px 0 19px; color: #d6dae5; line-height: 1.4; font-weight: 500; text-transform: none; overflow-wrap: anywhere; }
+.raichi-java-home .home-game-caption::first-letter { text-transform: uppercase; }
+.home-setup-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.home-setup-profile {
+  display: grid; gap: 2px; flex: 0 1 220px; min-width: 140px; box-sizing: border-box; padding: 5px 10px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 12px;
+}
+.home-setup-profile span { color: var(--muted); font-size: 10px; }
+.home-setup-profile select { padding: 0; height: auto; min-height: 16px; max-width: 100%; border: 0; background: transparent; font: inherit; font-weight: 640; }
+.home-setup-profile option { background: var(--surface); color: var(--text); }
+.raichi-java-home .home-play-actions { display: flex; flex-wrap: wrap; align-items: start; gap: 9px; margin-top: 15px; }
+.raichi-java-home .home-play-actions .launch-control { flex: 0 1 auto; min-width: 0; max-width: 100%; width: auto; }
+.raichi-java-home .home-play-actions > .button { flex: none; white-space: nowrap; }
+.compact-launch .launch-action-row { gap: 8px; }
+.compact-launch .launch-action-row .button { white-space: nowrap; }
+.compact-launch .compact-launch-stage { margin-top: 6px; font-size: 11px; color: #d6dae5; }
+.raichi-java-home .home-play-actions .launch-feedback { margin: 8px 0 0; }
+.home-play-library .home-section-heading { margin: 16px 0 8px; align-items: center; }
+.home-play-library .home-section-heading h2 { margin: 0; }
+.home-launch-extras { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr); margin-top: 16px; gap: 12px; align-items: stretch; }
+.home-launch-extras .raichi-client-access, .home-launch-extras .home-tool-links { margin: 0; }
+.home-launch-extras .home-tool-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.home-launch-extras .home-tool-links button { min-width: 0; padding: 10px; }
+.home-tool-links .home-projector-link { grid-column:auto; }
+.home-tool-links .home-projector-link:disabled { cursor:default; opacity:.55; transform:none; }
+@media (max-width: 1100px) { .home-launch-extras { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+  .edition-home-heading > .page-heading { min-block-size: 116px; }
+  .edition-home-hero.launchpad-hero { min-block-size: 410px; }
+  .edition-home-hero .home-hero-copy { width: 69%; padding: 28px; }
+  .edition-home-hero .home-hero-player { width: 31%; right: 0; }
+}
+@media (max-width: 620px) {
+  .edition-home-heading > .page-heading { min-block-size: 126px; }
+  .edition-home-hero.launchpad-hero { min-block-size: 530px; }
+  .edition-home-hero .home-hero-copy { align-self: start; width: 100%; padding: 22px; }
+  .edition-home-hero:has(.home-hero-player) .home-hero-copy { padding-bottom: 252px; }
+  .edition-home-hero .home-hero-player { top: auto; bottom: 4px; left: 20%; right: 20%; width: 60%; height: 230px; }
+}

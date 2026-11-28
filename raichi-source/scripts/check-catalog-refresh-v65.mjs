@@ -1,0 +1,32 @@
+import {build} from 'esbuild';
+import {createRequire} from 'node:module';
+import {promises as fs} from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import assert from 'node:assert/strict';
+const root=path.resolve(import.meta.dirname,'..'),work=await fs.mkdtemp(path.join(os.tmpdir(),'raichi-catalog-v65-')),require=createRequire(import.meta.url);
+let checks=0;
+const equal=(actual,expected,message)=>{assert.deepEqual(actual,expected,message);checks++;};
+const row=(id,type='release')=>({id,type,releaseTime:'2026-10-20T12:15:06Z',url:`https://piston-meta.mojang.com/v1/packages/fixture/${id}.json`});
+try{
+  await build({entryPoints:[path.join(root,'electron/catalog.ts')],bundle:true,platform:'node',format:'cjs',outfile:path.join(work,'catalog.cjs'),logLevel:'silent'});
+  await build({entryPoints:[path.join(root,'src/shared/version-art.ts')],bundle:true,platform:'node',format:'cjs',outfile:path.join(work,'art.cjs'),logLevel:'silent'});
+  await build({entryPoints:[path.join(root,'src/shared/client-builds.ts')],bundle:true,platform:'node',format:'cjs',outfile:path.join(work,'client.cjs'),logLevel:'silent'});
+  const {CatalogService}=require(path.join(work,'catalog.cjs')),{versionKindFor,versionArtworkFor}=require(path.join(work,'art.cjs')),{clientBuildFor}=require(path.join(work,'client.cjs'));
+  let calls=0,online=true,manifest={latest:{release:'26.3',snapshot:'26.4-snapshot-4'},versions:[row('26.4-snapshot-4','snapshot'),row('26.3'),row('1.21.11'),row('1.21.6'),row('1.21.5')]};
+  const fetcher=async url=>{calls++;equal(url,'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json','Only the official endpoint is used');if(!online)throw Error('Offline fixture');return new Response(JSON.stringify(manifest));};
+  const service=new CatalogService(path.join(work,'cache'),fetcher),pinned={version:'1.21.11',loader:'fabric'};
+  const initial=await service.versions();equal(initial.latest.snapshot,'26.4-snapshot-4');equal(initial.versions.some(v=>v.id==='1.21.5'),false,'Supported history cutoff stays in place');
+  manifest={latest:{release:'26.3',snapshot:'26.4-snapshot-5'},versions:[row('26.4-snapshot-5','snapshot'),...manifest.versions]};
+  const before=calls,[updated,concurrent]=await Promise.all([service.refresh(),service.refresh()]);
+  equal(calls,before+1,'Concurrent refreshes share one network request');equal(updated,concurrent);equal(updated.cached,false);equal(updated.latest.snapshot,'26.4-snapshot-5','New snapshots appear without updating the launcher');
+  await service.requireVersion('26.4-snapshot-5');equal((await service.entry('26.4-snapshot-5')).id,'26.4-snapshot-5');
+  equal(pinned,{version:'1.21.11',loader:'fabric'},'Refreshing metadata does not upgrade pinned profiles');
+  equal(Boolean(clientBuildFor({version:'26.4-snapshot-5',loader:'fabric'})),false,'Catalog availability never claims future client compatibility');
+  online=false;const fallback=await service.refresh();equal(fallback.cached,true);equal(fallback.latest.snapshot,'26.4-snapshot-5','Offline refresh keeps the last verified latest version');
+  online=true;const recovered=await service.refresh();equal(recovered.cached,false,'Refresh can recover immediately after a failed attempt');
+  const blocked=path.join(work,'not-a-directory');await fs.writeFile(blocked,'fixture');equal((await new CatalogService(blocked,fetcher).refresh()).cached,false,'A cache write failure does not hide fresh network metadata');
+  for(const id of ['26.4-snapshot-5','25w14a','1.21.11-pre1','1.21.11-rc1','26.1-pre-1','26.1-rc-1'])equal(versionKindFor(id),'snapshot',`${id} is visibly a development build`);
+  equal(versionKindFor('26.3'),'release');equal(versionArtworkFor('27.1-snapshot-1').title,'Minecraft 27.1 · Snapshot 1','An unknown future snapshot shows its own version without inventing an update name');
+  console.log(JSON.stringify({result:'PASS',checks,scope:'Fixture refresh, concurrent loading, newly published versions, unchanged pinned profiles, verified client boundary, offline recovery, unwritable cache and development profile labeling.'},null,2));
+}finally{await fs.rm(work,{recursive:true,force:true});}

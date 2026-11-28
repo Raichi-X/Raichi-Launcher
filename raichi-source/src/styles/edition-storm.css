@@ -1,0 +1,35 @@
+.shell-body { position: relative; }
+.edition-viewport > .page { animation: none !important; }
+.edition-accent {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  height: min(34vh, 280px);
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+  --edition-wind: 142 228 201;
+}
+.edition-accent[data-edition-target="home"] { --edition-wind: 195 167 252; }
+.edition-accent > span {
+  display: block;
+  width: min(56vw, 640px);
+  height: 100%;
+  background:
+    radial-gradient(ellipse 12% 1px at 46% 17%, rgb(var(--edition-wind) / .33), transparent),
+    radial-gradient(ellipse 8% 1px at 68% 23%, rgb(var(--edition-wind) / .38), transparent),
+    radial-gradient(ellipse 9% 1px at 34% 34%, rgb(var(--edition-wind) / .27), transparent),
+    radial-gradient(ellipse 10% 1px at 59% 48%, rgb(var(--edition-wind) / .24), transparent),
+    radial-gradient(ellipse 6% 1px at 72% 57%, rgb(var(--edition-wind) / .22), transparent),
+    radial-gradient(ellipse 50% 49% at 50% 14%, rgb(var(--edition-wind) / .17), transparent),
+    radial-gradient(ellipse 45% 45% at 54% 34%, rgb(var(--edition-wind) / .10), transparent);
+  animation: edition-wind-sweep 520ms cubic-bezier(.34,.24,.54,.8) both;
+}
+.edition-accent[data-edition-target="home"] > span { animation-direction: reverse; }
+@keyframes edition-wind-sweep {
+  0% { opacity: 0; transform: translateX(-100%); }
+  26%, 72% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(100vw); }
+}
+@media (prefers-reduced-motion: reduce) { .edition-accent { display: none; } }
+.reduce-motion .edition-accent { display: none; }

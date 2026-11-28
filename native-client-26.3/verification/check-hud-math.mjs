@@ -1,0 +1,15 @@
+import {promises as fs} from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+const [jdk,output]=process.argv.slice(2);
+assert.ok([jdk,output].every(value=>value&&path.isAbsolute(value)));
+await fs.mkdir(output);
+const source=path.join(import.meta.dirname,'../src/in/raichi/client/next/HudMath.java');
+const run=promisify(execFile);
+await run(path.join(jdk,'javac.exe'),['-J-Xmx96m','-J-XX:ActiveProcessorCount=1','-d',output,source,path.join(import.meta.dirname,'VerifyHudMath.java')],{windowsHide:true});
+const result=await run(path.join(jdk,'java.exe'),['-Xmx64m','-XX:ActiveProcessorCount=1','-cp',output,'work.verification.VerifyHudMath'],{windowsHide:true});
+assert.match(result.stdout,/PASS 19 HUD formatting assertions/);
+await fs.writeFile(path.join(output,'report.json'),JSON.stringify({status:'PASS',assertions:19,scope:'Pure HUD math; no game launched.'},null,2));
+console.log(result.stdout.trim());

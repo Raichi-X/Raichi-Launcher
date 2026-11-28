@@ -1,0 +1,20 @@
+import{promises as fs}from'node:fs';import path from'node:path';import{createHash}from'node:crypto';import{REQUIRED_V70_GATES}from'./release-v70-gates.mjs';
+const verification=path.resolve('../verification'),accepted={
+ 'launcher-companion':'accepted-local-companion-greetings-20261030.json',
+ 'advanced-launch':'accepted-advanced-launch-20261101.json',
+ 'world-creation':'accepted-world-creation-20261101.json',
+ 'media-editing':'accepted-media-projects-video-20261030.json',
+ 'workspace-filesystem':'workspace-folders.json','workspace-ipc':'workspace-folders-ipc.json','workspace-ui':'workspace-folders-ui.json',
+ 'version-matrix':'accepted-version-matrix-20261030.json'
+},pending={
+ 'native-acceptance':'The previous .14 client is accepted; final world-creation and skin-sync client proof is pending.',
+ 'native-schema':'Final native artifact, resources and capability registration must be sealed together.',
+ 'profile-handoff':'The Windows publication race is fixed and protocol tests pass; the real save/restart flow needs a successful rerun.',
+ 'world-creation':'Launcher/service/UI checks pass; the actual Minecraft generation cases still need complete acceptance.',
+ 'advanced-launch':'Collector and wrapper checks exist; final encoding, lifecycle and packaged-host proof remain.',
+ 'skin-sync':'Queued after current work: TAB heads and all default skin-linked previews must follow committed appearance.',
+ 'launcher-regressions':'The final combined source must be built and checked after all changes.'
+};
+const tracks=[];for(const id of REQUIRED_V70_GATES){const name=accepted[id];if(name){const file=path.join(verification,name),bytes=await fs.readFile(file),receipt=JSON.parse(bytes);if(receipt.result!=='PASS'&&receipt.status!=='PASS')throw Error('A completed scoped track is no longer PASS: '+id);tracks.push({id,status:'verified-scoped',receipt:file,sha256:createHash('sha256').update(bytes).digest('hex')});}else tracks.push({id,status:'pending-final-acceptance',remaining:pending[id]??'Requires reviewed acceptance.'});}
+const verified=tracks.filter(row=>row.status==='verified-scoped').length,report={updated:new Date().toISOString(),metric:'Scoped verification tracks for the current release; not total code effort or all Lunar/Dawn feature parity.',verified,total:tracks.length,verifiedPercent:Math.round(verified/tracks.length*100),remainingPercent:Math.round((tracks.length-verified)/tracks.length*100),overallProjectPercent:null,tracks,afterTracks:['Build/package integrity and actual packaged startup','Packaged wrapper/bootstrap test and final release seal','Backed-up installation/shortcut update'],broaderOpenScope:['Remaining reference semantics and server-specific workflows','Additional native version/loader adapters and broader gameplay certification','Original online social/hosting/skin/update services; explicitly deferred account/purchase/store/logo work']};
+await fs.writeFile(path.join(verification,'release-progress-current.json'),JSON.stringify(report,null,2)+'\n');const lines=['# Release progress — 1 November 2026','',`Verified scoped tracks: **${verified}/${tracks.length} (${report.verifiedPercent}%)**. Remaining tracks: **${tracks.length-verified}/${tracks.length} (${report.remainingPercent}%)**.`,'','This is verification progress for the current release checklist. Much of the remaining code exists, but its final proof or integration is unfinished. It is not an overall implementation percentage for every feature discussed.','',...tracks.map(row=>'- '+(row.status==='verified-scoped'?'[x] ':'[ ] ')+row.id+(row.remaining?' — '+row.remaining:'')),'','Packaging, actual packaged startup, wrapper-host proof and backed-up deployment follow these tracks. The broader reference-feature and service scope remains open; no reliable whole-project percentage is established.',''];await fs.writeFile('docs/PROJECT_PROGRESS_20261101.md',lines.join('\n'));console.log(JSON.stringify({verified,total:tracks.length,verifiedPercent:report.verifiedPercent,remainingPercent:report.remainingPercent,overallProjectPercent:null,report:path.join(verification,'release-progress-current.json')},null,2));

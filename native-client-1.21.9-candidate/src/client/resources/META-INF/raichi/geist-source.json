@@ -1,0 +1,12 @@
+{
+  "source": {
+    "weight": "bold",
+    "filename": "geist-hud-bold.ttf",
+    "source": "https://raw.githubusercontent.com/vercel/geist-font/10dc7658f13c38a474cde201bb09a4617267545b/fonts/Geist/ttf/Geist-Bold.ttf",
+    "bytes": 128824,
+    "sha256": "3f21f02b827228c3f0c5fb230d027b5a1a263013618e8052bc1b3c5692812c88",
+    "gitBlob": "5b071f457e33d42096249e3be9327f83c4440b56"
+  },
+  "license": "SIL OFL 1.1",
+  "notes": "Unmodified upstream font, not extracted from a third-party launcher."
+}

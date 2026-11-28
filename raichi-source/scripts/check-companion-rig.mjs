@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+import {createRequire} from 'node:module';
+import {promises as fs} from 'node:fs';
+import path from 'node:path';
+const folder=await fs.mkdtemp(path.join(path.resolve(process.env.RAICHI_VERIFY_ROOT??'../verification'),'companion-rig-'));
+const module=path.join(folder,'rig.cjs');
+await build({entryPoints:['src/shared/companion-rig.ts'],bundle:true,platform:'node',format:'cjs',outfile:module});
+const {companionShape,advanceCompanionShape,companionParts}=createRequire(import.meta.url)(module),checks=[];
+const normal=companionShape(0),small=companionShape(1);
+for(const name of companionParts){assert.deepEqual(normal.parts[name].scale,[1,1,1]);assert.deepEqual(normal.parts[name].offset,[0,0,0]);}assert.ok(normal.centerY===0);checks.push('Normal Home and Skin Studio proportions are unchanged.');
+assert.ok(small.parts.head.scale[0]>1.2&&small.parts.body.scale[0]>1&&small.parts.leftLeg.scale[1]<.7);checks.push('Mini form has a visibly larger head, wider body and shorter legs, not merely a scaled normal player.');
+for(let t=0;t<=1;t+=.025){const rig=companionShape(t),body=rig.parts.body,leg=rig.parts.leftLeg;const bodyCenter=-6+body.offset[1],bodyTop=bodyCenter+6*body.scale[1],bodyBottom=bodyCenter-6*body.scale[1],legTop=-12+leg.offset[1];assert.ok(Math.abs(bodyTop)<.00001);assert.ok(Math.abs(bodyBottom-legTop)<.00001);for(const axis of [0,1,2]){assert.equal(rig.parts.leftArm.scale[axis],rig.parts.rightArm.scale[axis]);assert.equal(rig.parts.leftLeg.scale[axis],rig.parts.rightLeg.scale[axis]);}}checks.push('Torso-to-neck and torso-to-leg joints stay connected at every intermediate proportion; limbs remain symmetrical.');
+let value=0;for(let i=0;i<60;i++){const next=advanceCompanionShape(value,true,1/60);assert.ok(next>=value&&next<=1);value=next;}assert.equal(value,1);for(let i=0;i<60;i++){const next=advanceCompanionShape(value,false,1/60);assert.ok(next<=value&&next>=0);value=next;}assert.equal(value,0);checks.push('Switching forms smoothly approaches both exact endpoint shapes without overshoot.');
+assert.equal(advanceCompanionShape(.3,true,0),.3);assert.equal(advanceCompanionShape(.2,true,0,true),1);assert.equal(advanceCompanionShape(.7,false,0,true),0);assert.equal(advanceCompanionShape(.4,false,NaN),.4);checks.push('Paused frames hold still and reduced motion applies either endpoint immediately.');
+console.log(JSON.stringify({result:'PASS',checks,folder,scope:'Production compact rig geometry and transition math. Actual renderer is tested separately.'},null,2));

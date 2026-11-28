@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "recipes": [
+    {
+      "id": "fabric-rendering-1.21.11",
+      "revision": 1,
+      "categories": ["pvp", "modded", "building", "performance"],
+      "minecraft": "1.21.11",
+      "loader": "fabric",
+      "label": "Sodium performance preset",
+      "notes": "Installs Sodium and leaves graphics settings available in Minecraft. Check your server's rules before using a modded setup.",
+      "files": [
+        {
+          "provider": "modrinth",
+          "projectId": "AANobbMI",
+          "versionId": "NFkjnzWE",
+          "name": "sodium-fabric-0.8.12+mc1.21.11.jar",
+          "size": 1905890,
+          "sha512": "17fdb8240670d069e9bb4d00cd3d17afe28ea3f7ea7daf27fd32844f302516e7a889686429db81f2c7b73ad4afce703cac8963a8c3943cfebf45d2c570bd8256"
+        }
+      ]
+    },
+    {
+      "id": "fabric-rendering-1.21.10",
+      "revision": 1,
+      "categories": ["pvp", "modded", "building", "performance"],
+      "minecraft": "1.21.10",
+      "loader": "fabric",
+      "label": "Sodium performance preset",
+      "notes": "Installs Sodium 0.7.3. Check your server's rules before using a modded setup.",
+      "files": [{
+        "provider": "modrinth",
+        "projectId": "AANobbMI",
+        "versionId": "sFfidWgd",
+        "name": "sodium-fabric-0.7.3+mc1.21.10.jar",
+        "size": 1676903,
+        "sha512": "1cccdc75d972f5c176a488dcc84cce7320b608a2d105412f2847245affbf5aa22b1995eda392132453fa6e1a9154ac99a87acaf8d7989b9f1a23ac1059a93daf"
+      }]
+    },
+    {
+      "id": "fabric-rendering-1.21.9",
+      "revision": 1,
+      "categories": ["pvp", "modded", "building", "performance"],
+      "minecraft": "1.21.9",
+      "loader": "fabric",
+      "label": "Sodium performance preset",
+      "notes": "Installs Sodium 0.7.3. Check your server's rules before using a modded setup.",
+      "files": [{
+        "provider": "modrinth",
+        "projectId": "AANobbMI",
+        "versionId": "sFfidWgd",
+        "name": "sodium-fabric-0.7.3+mc1.21.10.jar",
+        "size": 1676903,
+        "sha512": "1cccdc75d972f5c176a488dcc84cce7320b608a2d105412f2847245affbf5aa22b1995eda392132453fa6e1a9154ac99a87acaf8d7989b9f1a23ac1059a93daf"
+      }]
+    },
+    {
+      "id": "fabric-rendering-1.21.8",
+      "revision": 1,
+      "categories": ["pvp", "modded", "building", "performance"],
+      "minecraft": "1.21.8",
+      "loader": "fabric",
+      "label": "Sodium performance preset",
+      "notes": "Installs Sodium 0.7.3. Actual performance depends on your graphics hardware.",
+      "files": [{"provider":"modrinth","projectId":"AANobbMI","versionId":"7pwil2dy","name":"sodium-fabric-0.7.3+mc1.21.8.jar","size":1621285,"sha512":"2c7fe998cd7d20c6decdc944df733db870ab364a64cfdbd4c504c1f4f11d3e41dc1b29555e73fbafc051b4c4fbfbd7b5262d13b9d874f4b1b8860de8aefeac53"}]
+    },
+    {
+      "id": "fabric-rendering-1.21.7",
+      "revision": 1,
+      "categories": ["pvp", "modded", "building", "performance"],
+      "minecraft": "1.21.7",
+      "loader": "fabric",
+      "label": "Sodium performance preset",
+      "notes": "Installs the publisher's Sodium 0.7.3 build supporting Minecraft 1.21.7.",
+      "files": [{"provider":"modrinth","projectId":"AANobbMI","versionId":"7pwil2dy","name":"sodium-fabric-0.7.3+mc1.21.8.jar","size":1621285,"sha512":"2c7fe998cd7d20c6decdc944df733db870ab364a64cfdbd4c504c1f4f11d3e41dc1b29555e73fbafc051b4c4fbfbd7b5262d13b9d874f4b1b8860de8aefeac53"}]
+    },
+    {
+      "id": "fabric-rendering-1.21.6",
+      "revision": 1,
+      "categories": ["pvp", "modded", "building", "performance"],
+      "minecraft": "1.21.6",
+      "loader": "fabric",
+      "label": "Sodium performance preset",
+      "notes": "Installs the publisher's Sodium 0.7.3 build supporting Minecraft 1.21.6.",
+      "files": [{"provider":"modrinth","projectId":"AANobbMI","versionId":"7pwil2dy","name":"sodium-fabric-0.7.3+mc1.21.8.jar","size":1621285,"sha512":"2c7fe998cd7d20c6decdc944df733db870ab364a64cfdbd4c504c1f4f11d3e41dc1b29555e73fbafc051b4c4fbfbd7b5262d13b9d874f4b1b8860de8aefeac53"}]
+    },
+    {
+      "id": "fabric-rendering-26.2",
+      "revision": 1,
+      "categories": ["pvp", "modded", "building", "performance"],
+      "minecraft": "26.2",
+      "loader": "fabric",
+      "label": "Sodium performance preset",
+      "notes": "Installs Sodium 0.9.2 for Minecraft 26.2. A compatible graphics driver is required.",
+      "files": [{"provider":"modrinth","projectId":"AANobbMI","versionId":"xJZxADzI","name":"sodium-fabric-0.9.2+mc26.2.jar","size":1885572,"sha512":"9b7a7aade8824543ce2a804fddfd04e37f57d1f91c00574e7dc87e554eb1835d888313ee6f715a7599bd729840cf01fd74e02aeae87b4e5a3c10c34a016e407c"}]
+    },
+    {
+      "id": "fabric-rendering-26.3",
+      "revision": 1,
+      "categories": ["pvp", "modded", "building", "performance"],
+      "minecraft": "26.3",
+      "loader": "fabric",
+      "label": "Sodium performance preset",
+      "notes": "Installs Sodium 0.9.2 for Minecraft 26.3. A compatible graphics driver is required.",
+      "files": [{"provider":"modrinth","projectId":"AANobbMI","versionId":"bAZQdGpg","name":"sodium-fabric-0.9.2+mc26.3.jar","size":1908068,"sha512":"f3f260f204b8ce5e8777c2c73f537956755ec61f3817b0b78b5e5568e8aa40f14891f146475075109747665c7c88a45ca0ca9a8df3c68d79c58ecdaa8d8c4b93"}]
+    }
+  ]
+}

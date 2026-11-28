@@ -1,0 +1,18 @@
+.version-instance-group + .version-instance-group { margin-top: 22px; }
+.version-instance-group h2 { margin: 0 0 10px; font-size: 15px; text-transform: capitalize; }
+.profile-card:has(.instance-actions[open]) { position: relative; z-index: 3; overflow: visible; }
+.instance-actions { position: relative; }
+.instance-actions summary { cursor: pointer; display: grid; place-items: center; list-style: none; }
+.instance-actions summary::-webkit-details-marker { display: none; }
+.instance-actions > button {
+  position: absolute; z-index: 2; right: 0; bottom: calc(100% + 4px);
+  white-space: nowrap; padding: 10px 12px; border: 1px solid var(--line, #414052);
+  background: var(--panel, #21202b); box-shadow: 0 8px 25px #0006;
+}
+.instance-copy-name { display: grid; gap: 8px; }
+.instance-copy-options {
+  margin: 16px 0; padding: 12px; border: 1px solid var(--line, #414052);
+  border-radius: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px;
+}
+.instance-copy-options label { display: flex; align-items: center; gap: 8px; padding: 6px; }
+.instance-copy-summary { display: flex; align-items: flex-start; gap: 12px; padding: 14px; border: 1px solid var(--line, #414052); border-radius: 12px; overflow-wrap: anywhere; }

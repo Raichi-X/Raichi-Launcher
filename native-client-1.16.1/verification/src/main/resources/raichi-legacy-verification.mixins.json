@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "work.verification.legacy.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": ["ClientTick", "KeyboardInvoker"],
+  "injectors": {"defaultRequire": 1}
+}

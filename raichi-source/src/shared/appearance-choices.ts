@@ -1,0 +1,4 @@
+export const launcherFonts=[['inter','Inter'],['dm','DM Sans'],['poppins','Poppins'],['fira','Fira Sans'],['barlow','Barlow'],['plex','IBM Plex Sans Condensed'],['system','System UI']] as const;
+export const launcherAccents=[['violet','Violet','#a981ff','#bea2ff'],['blue','Ocean','#80acff','#a6c5ff'],['cyan','Glacier','#65d9e9','#9beaf3'],['green','Jade','#7cd6b4','#a2e5cb'],['amber','Amber','#efc16c','#f7d8a0'],['rose','Rose','#e99ac2','#f4bfdb'],['coral','Coral','#f2a28d','#f9c2b4'],['silver','Silver','#b8c4d6','#d5deeb']] as const;
+export const motionStyles=[['calm','Calm'],['balanced','Balanced'],['lively','Expressive']] as const;
+export type LauncherFont=typeof launcherFonts[number][0];export type LauncherAccent=typeof launcherAccents[number][0];export type MotionStyle=typeof motionStyles[number][0];

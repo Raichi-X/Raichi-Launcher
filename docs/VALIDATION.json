@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-28",
+  "sourceVersion": "2.0.0-preview.94",
+  "originalPreview94ArchiveSha256": "3e705ae5558673514d9ef6b07b145cef54bcaa78b4928021dbc1cd3c7b8a552a",
+  "sourceProvenance": {
+    "originalBuiltMainMatches": true,
+    "originalBuiltPreloadMatches": true,
+    "originalBuiltIndexMatches": true,
+    "historicalGitCommitIdentityEstablished": false
+  },
+  "dependencyInstallation": {"status": "PASS", "node": "24.19.0", "pnpm": "11.25.0"},
+  "launcherBuild": {"status": "PASS", "typescript": true, "frontend": true, "electronMainAndPreload": true, "preloadContractActions": 264},
+  "regressionPrograms": {"passed": 16, "total": 16, "status": "PASS"},
+  "nativePrimaryBuild": {"status": "PASS", "minecraft": "1.21.11", "java": 21, "gradle": "9.2.1", "command": "remapJar", "moduleDeclarations": 126, "generatedSettingsScopes": 93, "candidateSha256": "3b61302f8201a5a765aeda46a322451b2c99b05609752254dc8a35c3ad3dcffa", "gameplayVerifiedByThisExport": false},
+  "npmAdvisoryAudit": {"before": {"high": 8, "moderate": 9, "low": 2, "critical": 0}, "after": {"high": 0, "moderate": 0, "low": 0, "critical": 0}, "status": "PASS", "scope": "Registry advisories at verification time"},
+  "publicPackage": {"status": "PASS", "mode": "unpacked Windows source preview", "archiveFilesVerified": 4925, "archiveSha256": "b63343b7494e0f16f3d2e3c4e2281cb2e40b557c63366c4a831651a4873a905e", "sourceMatches": true, "bundledClientCount": 0, "bundledAi": false},
+  "visibleStartup": {"status": "PASS", "offscreen": false, "visible": true, "minimized": false, "width": 1282, "height": 721, "rendererReady": true, "runtimeVersion": "2.0.0-preview.94", "freshGameplayTest": false},
+  "knownLimitations": ["No native candidate was promoted to a public registry by this export", "No installer execution or upgrade test was performed", "No live CurseForge credentials or online service testing", "GitHub CI not executed remotely"],
+  "published": false
+}

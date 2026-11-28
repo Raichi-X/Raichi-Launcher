@@ -1,0 +1,40 @@
+{
+  "repository": "https://github.com/vercel/geist-font",
+  "commit": "10dc7658f13c38a474cde201bb09a4617267545b",
+  "license": "SIL OFL 1.1",
+  "files": [
+    {
+      "weight": "regular",
+      "filename": "geist-hud-regular.ttf",
+      "source": "https://raw.githubusercontent.com/vercel/geist-font/10dc7658f13c38a474cde201bb09a4617267545b/fonts/Geist/ttf/Geist-Regular.ttf",
+      "bytes": 126048,
+      "sha256": "85a1c6b18a6b0a06dfe9fd4f6d6a5d4979f74ec861eaef4bc7868b5492b8a117",
+      "gitBlob": "71cb8160a35149c54c83f5ea92f034f3bae67e61"
+    },
+    {
+      "weight": "medium",
+      "filename": "geist-hud-medium.ttf",
+      "source": "https://raw.githubusercontent.com/vercel/geist-font/10dc7658f13c38a474cde201bb09a4617267545b/fonts/Geist/ttf/Geist-Medium.ttf",
+      "bytes": 127660,
+      "sha256": "3a3b36f0d0b981f4857f7f00eeef4a5ee123605575d362ab31ee7c19e3d11f2f",
+      "gitBlob": "492b319a5ecd257d01264061522224a144564b0c"
+    },
+    {
+      "weight": "semibold",
+      "filename": "geist-hud-semibold.ttf",
+      "source": "https://raw.githubusercontent.com/vercel/geist-font/10dc7658f13c38a474cde201bb09a4617267545b/fonts/Geist/ttf/Geist-SemiBold.ttf",
+      "bytes": 127872,
+      "sha256": "b9f52322d6d20a7ff1e7fe1310ff12ec851aebb83d24f8b4f1d4149298f489b2",
+      "gitBlob": "4e62f374c9cd9b5282a7ac25dab2d17c4ebf922e"
+    },
+    {
+      "weight": "bold",
+      "filename": "geist-hud-bold.ttf",
+      "source": "https://raw.githubusercontent.com/vercel/geist-font/10dc7658f13c38a474cde201bb09a4617267545b/fonts/Geist/ttf/Geist-Bold.ttf",
+      "bytes": 128824,
+      "sha256": "3f21f02b827228c3f0c5fb230d027b5a1a263013618e8052bc1b3c5692812c88",
+      "gitBlob": "5b071f457e33d42096249e3be9327f83c4440b56"
+    }
+  ],
+  "use": "Four independent HUD label/value font weights; existing Dawn-referenced display heading retained."
+}

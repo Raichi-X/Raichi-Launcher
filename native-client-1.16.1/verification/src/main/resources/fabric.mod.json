@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "raichi-legacy-verification",
+  "version": "${version}",
+  "name": "Disposable Raichi verification",
+  "environment": "client",
+  "mixins": ["raichi-legacy-verification.mixins.json"],
+  "depends": {"minecraft": "=${minecraft}", "fabricloader": ">=${loader}", "raichi-client": "=${client_version}"}
+}

@@ -1,0 +1,18 @@
+@font-face{font-family:"Poppins";src:url(/fonts/Poppins-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url(/fonts/Poppins-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Poppins";src:url(/fonts/Poppins-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Poppins";src:url(/fonts/Poppins-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(/fonts/FiraSans-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(/fonts/FiraSans-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(/fonts/FiraSans-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(/fonts/FiraSans-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow";src:url(/fonts/Barlow-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(/fonts/Barlow-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url(/fonts/Barlow-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow";src:url(/fonts/Barlow-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Condensed";src:url(/fonts/IBMPlexSansCondensed-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Condensed";src:url(/fonts/IBMPlexSansCondensed-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Condensed";src:url(/fonts/IBMPlexSansCondensed-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Condensed";src:url(/fonts/IBMPlexSansCondensed-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+.font-choice-preview{font-size:20px;line-height:1.6;padding:16px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--surface-raised)}.font-choice-preview span{color:var(--muted);margin-inline-start:12px}.appearance-color-swatches{display:flex;gap:12px;flex-wrap:wrap;padding:0 0 16px}.appearance-color-swatches button{width:30px;height:30px;border:3px solid transparent;border-radius:50%;background-clip:padding-box;cursor:pointer}.appearance-color-swatches button[aria-pressed=true]{outline:2px solid var(--text);outline-offset:2px}.appearance-color-swatches button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}:root[data-motion=calm]{--fast:180ms;--normal:300ms;--panel:330ms}:root[data-motion=calm] .page{animation-duration:300ms}:root[data-motion=lively]{--fast:130ms;--normal:260ms;--panel:290ms;--ease:cubic-bezier(.18,1.15,.32,1)}:root[data-motion=lively] .page{animation-duration:270ms}.reduce-motion .page,.animations-off .page{animation:none!important}@media(prefers-reduced-motion:reduce){.page{animation:none!important}}
+body,button,input,select,textarea{font-family:var(--font)}

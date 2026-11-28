@@ -1,0 +1,45 @@
+import { build } from 'esbuild';
+import { createRequire } from 'node:module';
+import { promises as fs } from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:net';
+await Promise.all(['repository','servers','minecraft/nbt','minecraft/status'].map(name=>build({entryPoints:[`electron/${name}.ts`],bundle:true,platform:'node',format:'cjs',outfile:`dist-electron/${name.replace('/','-')}-check.cjs`})));
+const require=createRequire(import.meta.url);
+const {Repository}=require('../dist-electron/repository-check.cjs'),{ServersService}=require('../dist-electron/servers-check.cjs');
+const {decodeNbt,encodeNbt,textTag,textValue,serverList}=require('../dist-electron/minecraft-nbt-check.cjs');
+const {ping,varInt,readVarInt,parseAddress}=require('../dist-electron/minecraft-status-check.cjs');
+const fixture=await fs.mkdtemp(path.resolve('../checks/reference-servers-')),local=path.join(fixture,'local'),roaming=path.join(fixture,'roaming'),game=path.join(roaming,'.minecraft'),workspace=path.join(fixture,'workspace');
+await fs.mkdir(path.join(local,'RaichiLauncher','data'),{recursive:true});await fs.mkdir(game,{recursive:true});
+await fs.writeFile(path.join(local,'RaichiLauncher','data','instances.json'),JSON.stringify([{id:'fixture',name:'Server check',minecraftVersion:'1.21.11',loader:'fabric',folderName:'fixture'}]));
+const unknown={type:10,name:'mod-data',children:[textTag('label','Kept\0 intact 💜'),{type:1,name:'flag',raw:Buffer.from([255])},{type:7,name:'bytes',raw:Buffer.from([0,0,0,3,1,2,3])},{type:11,name:'ints',raw:Buffer.from([0,0,0,1,0,0,0,42])},{type:12,name:'longs',raw:Buffer.from([0,0,0,1,0,0,0,0,0,0,0,43])}]};
+const root={type:10,name:'',children:[textTag('other-root','Preserved'),{type:9,name:'servers',itemType:10,items:[{type:10,children:[textTag('name','Home 💜'),textTag('ip','localhost:25565'),textTag('icon','original icon bytes'),unknown]},{type:10,children:[textTag('name','Second'),textTag('ip','example.invalid:25566')]}]}]};
+const file=path.join(game,'servers.dat'),original=encodeNbt(root);await fs.writeFile(file,original);
+assert.deepEqual(encodeNbt(decodeNbt(original)),original);
+assert.equal(textValue(serverList(decodeNbt(original)).items[0].children.find(t=>t.name==='mod-data'),'label'),'Kept\0 intact 💜');
+assert.throws(()=>decodeNbt(original.subarray(0,original.length-1)));
+assert.throws(()=>decodeNbt(Buffer.from([10,0,0,9,0,1,120,10,127,255,255,255,0])));
+assert.equal(parseAddress('[::1]:25580').port,25580);assert.equal(parseAddress('example.org').port,25565);assert.throws(()=>parseAddress('https://example.org'));assert.throws(()=>parseAddress('example.org:99999'));
+const repository=new Repository(workspace,local,roaming,()=>{});await repository.initialize();const service=new ServersService(repository,()=>{});
+let list=await service.list('fixture');assert.equal(list.rows.length,2);assert.equal(list.rows[0].name,'Home 💜');
+await service.favorite({profileId:'fixture',index:0,revision:list.revision,favorite:true});assert.equal((await service.list('fixture')).rows[0].favorite,true);assert.deepEqual(await fs.readFile(file),original);
+list=await service.change({profileId:'fixture',revision:list.revision,action:'edit',index:0,name:'Renamed',address:'localhost:25565'});
+assert.equal(list.rows[0].name,'Renamed');const updated=decodeNbt(await fs.readFile(file)),entry=serverList(updated).items[0];
+assert.equal(textValue(entry,'icon'),'original icon bytes');assert.deepEqual(entry.children.find(t=>t.name==='mod-data').raw,decodeNbt(original).children[1].items[0].children.find(t=>t.name==='mod-data').raw);assert.equal(textValue(updated,'other-root'),'Preserved');
+await assert.rejects(()=>service.change({profileId:'fixture',revision:'stale',action:'remove',index:0}));
+await assert.rejects(()=>service.change({profileId:'fixture',revision:list.revision,action:'add',name:'Duplicate',address:'localhost:25565'}));
+list=await service.change({profileId:'fixture',revision:list.revision,action:'move',index:0,direction:'down'});assert.equal(list.rows[1].name,'Renamed');assert.equal(list.rows[1].favorite,true);
+list=await service.change({profileId:'fixture',revision:list.revision,action:'add',name:'Third',address:'127.0.0.1:25567'});assert.equal(list.rows.length,3);
+list=await service.change({profileId:'fixture',revision:list.revision,action:'remove',index:0});assert.equal(list.rows.length,2);
+const backups=await fs.readdir(path.join(workspace,'backups','servers'));assert.equal(backups.length,4);assert.ok((await Promise.all(backups.map(n=>fs.readFile(path.join(workspace,'backups','servers',n))))).some(b=>b.equals(original)));
+const persisted=new ServersService(repository,()=>{});assert.equal((await persisted.list('fixture')).rows[0].favorite,true);
+const safe=await fs.readFile(file);await fs.writeFile(file,'malformed');await assert.rejects(()=>service.change({profileId:'fixture',revision:list.revision,action:'remove',index:0}));assert.equal(await fs.readFile(file,'utf8'),'malformed');await fs.writeFile(file,safe);
+
+// Local-only Minecraft protocol fixture, including fragmented frames and an echoed ping.
+const packet=body=>Buffer.concat([varInt(body.length),body]);let receivedStatus=false;
+const server=createServer(socket=>{let buffer=Buffer.alloc(0);socket.on('error',()=>{});socket.on('data',chunk=>{buffer=Buffer.concat([buffer,chunk]);while(buffer.length){const length=readVarInt(buffer);if(!length||buffer.length<length.next+length.value)return;const body=buffer.subarray(length.next,length.next+length.value);buffer=buffer.subarray(length.next+length.value);if(body.length===1&&body[0]===0){receivedStatus=true;const json=Buffer.from(JSON.stringify({version:{name:'Fixture',protocol:999},players:{online:7,max:20},description:{text:'§aLocal ',extra:[{text:'fixture'}]}}));const response=packet(Buffer.concat([Buffer.from([0]),varInt(json.length),json]));socket.write(response.subarray(0,3));setTimeout(()=>socket.write(response.subarray(3)),15);}else if(body.length===9&&body[0]===1){socket.end(packet(body));}}});});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+try{const status=await ping(`127.0.0.1:${server.address().port}`);assert.equal(receivedStatus,true);assert.equal(status.online,true);assert.equal(status.players,7);assert.equal(status.maxPlayers,20);assert.equal(status.motd,'Local fixture');assert.ok(Number.isInteger(status.latency));}finally{await new Promise(resolve=>server.close(resolve));repository.close();}
+const source=await fs.readFile(new URL(import.meta.url),'utf8');const checks=(source.match(/\bassert\.(?:equal|deepEqual|throws|rejects|ok)\(/g)??[]).length;
+const report={result:'PASS',checks,fixtureDirectory:fixture,scope:'Lossless Java NBT including Unicode/NUL/unknown mod fields; saved server CRUD/reorder/favorites/backups; stale/corrupt/duplicate rejection; fragmented local status packets and ping echo. No real player files changed; public server/live Minecraft integration not tested.'};
+await fs.writeFile('docs/SERVER_CHECKS.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));

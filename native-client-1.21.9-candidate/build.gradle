@@ -1,0 +1,54 @@
+plugins {
+    id 'fabric-loom' version '1.14.10'
+    id 'maven-publish'
+}
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+repositories {
+    maven { url = 'https://maven.fabricmc.net/'; content { includeGroupByRegex 'net.fabricmc.*' } }
+    mavenCentral()
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // Fabric Loader discovers this nested API automatically. The launcher ships one
+    // usable client artifact even when a player has no separate Fabric API mod.
+    include "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+// This artifact is explicitly client-only in fabric.mod.json. Keep the existing
+// src/client tree as the main compiled source set.
+sourceSets.main.java.srcDir 'src/client/java'
+sourceSets.main.resources.srcDir 'src/client/resources'
+loom {
+mods { "raichi-client" { sourceSet sourceSets.main } }
+}
+// Resolve the version token from the client metadata in the main resource task.
+tasks.named('processResources') {
+    def metadata = [version: project.version, minecraft_version: project.minecraft_version, loader_version: project.loader_version]
+    inputs.properties metadata
+    filesMatching('fabric.mod.json') { expand metadata }
+}
+
+// Regenerate reset ownership when a settings page changes. This parser does not
+// load Minecraft or execute settings callbacks.
+def resetIndexDir = layout.buildDirectory.dir('generated/reset-index')
+tasks.register('generateSettingsResetIndex', Exec) {
+    inputs.files(fileTree('src/client/java/in/raichi/client/ui') { include '*.java' })
+    inputs.file('tools/SettingsResetIndex.java')
+    outputs.dir(resetIndexDir)
+    commandLine "${System.getProperty('java.home')}/bin/java", 'tools/SettingsResetIndex.java',
+        'src/client/java/in/raichi/client/ui', resetIndexDir.get().file('assets/raichi/settings-reset.tsv').asFile.absolutePath
+}
+sourceSets.main.resources.srcDir resetIndexDir
+tasks.named('processResources') { dependsOn 'generateSettingsResetIndex' }
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = 'UTF-8' }
+java { withSourcesJar(); sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
+
+// Keep the raw development archives distinct from Loom's remapped, launchable
+// outputs. Sharing the same filename makes remapJar try to overwrite its input.
+tasks.named('jar') { archiveClassifier = 'dev' }
+tasks.named('sourcesJar') { archiveClassifier = 'dev-sources'; dependsOn 'generateSettingsResetIndex' }

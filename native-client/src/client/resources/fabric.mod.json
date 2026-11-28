@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "raichi-client",
+  "version": "${version}",
+  "name": "Raichi Client",
+  "description": "Open, launcher-integrated Minecraft client by Raichi.",
+  "environment": "client",
+  "mixins": [
+    "raichi-client.client.mixins.json"
+  ],
+  "entrypoints": {
+    "client": [
+      "in.raichi.client.RaichiClient"
+    ],
+    "voicechat": [
+      {
+        "adapter": "raichi-voice",
+        "value": "read-only-client-status"
+      }
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "=${minecraft_version}",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "icon": "assets/raichi-client/icon.png",
+  "custom": {
+    "raichiCapabilities": ["create-world"]
+  },
+  "languageAdapters": {
+    "raichi-voice": "in.raichi.client.creator.OptionalVoiceAdapter"
+  }
+}

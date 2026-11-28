@@ -1,87 +1,50 @@
 # Raichi Launcher
 
-### Built for players. Driven by community.
+An independent, open-source Minecraft launcher and in-game client for Windows, built with Electron, React, TypeScript and Java/Fabric. Raichi brings profiles, content management, local customization and a configurable HUD into one desktop application.
 
-![Status](https://img.shields.io/badge/Status-Closed%20Beta-orange)
-![License](https://img.shields.io/badge/License-Apache%202.0-blue)
-![Development](https://img.shields.io/badge/Development-Active-brightgreen)
+This is a source release based on the Preview 94 development tree, including subsequent native compatibility work. It is an **experimental preview**, not a stable release or an assertion of feature parity with other launchers. Minecraft is a trademark of Mojang AB. Raichi is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
 
-## Overview
+## What is included
 
-Raichi Launcher is an independently developed, community-driven Minecraft launcher designed to make gaming more accessible, customizable, secure, and efficient.
+| Area | Status |
+| --- | --- |
+| Java profile creation, isolated instances, duplicate profiles, Playstyles, settings inheritance | Implemented; preview-level validation |
+| Official Minecraft version catalog, launch engine, loader installation paths, diagnostics, multiple-session management | Implemented; version/loader and hardware coverage varies |
+| Modrinth browsing, compatible release planning, downloads and content management | Implemented; selected live and extensive fixture tests in the previous development tree |
+| CurseForge browsing and downloads | Implemented with fixture tests; requires an approved API key for real use |
+| World imports, backups and data pack controls | Implemented; some runtime combinations need further tests |
+| Skin Studio, saved looks and local skin rendering | Implemented; native compatibility and optional network features remain experimental |
+| Native 1.21.11 Fabric client | Premium source, 126 module definitions; feature-by-feature verification remains an ongoing task |
+| Additional native client ports | Experimental: see [compatibility roadmap](ROADMAP.md) and build instructions |
+| Windows Bedrock integration | Official installed-game launch and supported content import; Windows licensing applies |
+| Local companion | Experimental, separately provisioned engine/model; no weights or executable in this repository |
 
-Built by a student developer, the project aims to deliver a premium gaming experience without mandatory subscriptions or unnecessary financial barriers.
+## Quick start
 
-## Our Mission
+Install Node.js 24 and pnpm 11.25.0. From the repository root:
 
-We believe that high-quality gaming tools should be accessible to everyone, regardless of their financial circumstances or technical experience.
+```powershell
+cd raichi-source
+pnpm install --frozen-lockfile
+pnpm build
+pnpm test
+pnpm exec install-electron
+pnpm start
+```
 
-Our mission is to build a reliable, lightweight, and sustainable launcher that puts players and the community first.
+The source checkout deliberately has a blank client-artifact registry and blank service endpoints. It can build and open without downloading a Minecraft runtime or AI models. See [BUILD.md](BUILD.md) for native builds, Windows packaging and optional services. The application stores development data separately from existing installed Raichi releases.
 
-## Current Development Status
+## Repository layout
 
-Raichi Launcher is currently undergoing closed beta testing with selected members of our Discord community.
+- `raichi-source/src/` — React UI, styles, shared contracts and domain logic.
+- `raichi-source/electron/` — desktop main/preload, game launch/install, content, profiles, accounts and local services.
+- `raichi-source/public/` and `raichi-source/resources/` — original public artwork, licensed fonts/icons and installer branding.
+- `native-client/` — primary 1.21.11 Fabric client; `native-client-1.21.9-candidate/`, `native-client-1.16.1/`, and `native-client-26.3/` — maintained compatibility families.
+- `raichi-source/scripts/` and `verification/capture-mod/` — development, test and release tooling; older integration harnesses may need explicit fixtures or Windows-specific prerequisites.
+- `raichi-source/skin-network-free/` — optional, unconfigured service implementation; no deployed infrastructure or keys.
 
-The launcher has not yet been officially released. Community feedback and testing are helping guide its ongoing development.
+## Project policies
 
-## Development Roadmap
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Build](BUILD.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Third-party notices](NOTICE.md) · [Publication review](docs/PUBLICATION-REVIEW.md).
 
-- Intelligent Minecraft version management
-- Advanced mod management
-- Independent game profiles
-- Multiple simultaneous game instances
-- Vanilla, PvP, and Speedrunning modes
-- Seamless settings and keybind migration
-- Performance optimization for lower-end computers
-- Secure authentication and verified updates
-- Automatic crash detection and recovery
-- Accessibility and multilingual support
-- Modern and customizable user interface
-- Comprehensive documentation
-
-## Community First
-
-Raichi Launcher is being developed around four core principles:
-
-- Accessibility
-- Transparency
-- Security
-- Community-driven innovation
-
-Essential launcher functionality is intended to remain free. Optional cosmetics and voluntary contributions may support the project's long-term development.
-
-## Open Source
-
-Raichi Launcher is committed to transparent development and meaningful open-source collaboration.
-
-Community members are welcome to report issues, suggest improvements, and contribute through GitHub.
-
-All proposed changes to the official repository are subject to maintainer review.
-
-## Security
-
-User privacy and software security are fundamental priorities.
-
-The project aims to implement secure authentication, dependency auditing, verified software updates, and responsible vulnerability disclosure.
-
-## Community
-
-Join our Discord community to follow development, share suggestions, and participate in testing.
-
-https://discord.gg/G83dGnKda
-
-## License
-
-This project is licensed under the Apache License 2.0.
-
-See the LICENSE file for details.
-
-## Disclaimer
-
-Raichi Launcher is an independent project and is not affiliated with, endorsed by, or sponsored by Mojang Studios or Microsoft.
-
----
-
-Developed independently. Built with purpose. Designed for the community.
-
-Copyright © 2026 Raichi Launcher.
+Original Raichi code is licensed under [Apache License 2.0](LICENSE). Independently licensed components and assets retain their own terms. Only use Minecraft and other services under their applicable terms; no proprietary client binaries, game JARs or official game artwork are shipped here.

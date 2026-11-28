@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {promises as fs} from 'node:fs';
+import {adaptInputs} from './input-adapter.mjs';
+const root=path.resolve(import.meta.dirname,'../../src/client/java/in/raichi/client');
+const read=async file=>fs.readFile(path.join(root,file),'utf8');
+const convert=async file=>adaptInputs(await read(file),path.basename(file));
+const studio=await convert('ui/StudioScreen.java');
+assert.match(studio,/mouseClicked\(double raichiX,double raichiY,int raichiButton\)/);
+assert.match(studio,/super.mouseClicked\(e.x\(\),e.y\(\),e.button\(\)\)/);
+assert.match(studio,/studioMouseClicked\(MouseButtonEvent e,boolean twice\)/);
+assert.match(studio,/mouseDragged\(double raichiX,double raichiY,int raichiButton,double dx,double dy\)/);
+assert.match(studio,/keyPressed\(int raichiKey,int raichiScan,int raichiModifiers\)/);
+assert.match(studio,/charTyped\(char raichiChar,int raichiModifiers\)/);
+const shortcut=await convert('mixin/KeyboardHandlerMixin.java');
+assert.match(shortcut,/long window, int key, int scancode, int action, int modifiers/);
+assert.match(shortcut,/RaichiClient.handleStudioShortcut\(event\)/);
+const click=await convert('mixin/MouseHandlerMixin.java');
+assert.match(click,/method = "onPress"/);assert.match(click,/recordMouseClick\(button\)/);
+const lock=await convert('mixin/InventoryToolsMixin.java');
+assert.match(lock,/raichi\$lock\(int key,int scancode,int modifiers/);
+assert.match(lock,/inventoryLockKey.matches\(event.key\(\),event.scancode\(\)\)/);
+const field=await convert('mixin/NativeFieldThemeMixin.java');
+assert.match(field,/method="onClick"/);assert.match(field,/box.moveCursorTo\(StudioFieldLayout.clicked/);
+const config=await read('module/ModuleManager.java');assert.equal(adaptInputs(config,'ModuleManager.java'),config);
+let count=0;async function visit(folder){for(const row of await fs.readdir(folder,{withFileTypes:true})){const file=path.join(folder,row.name);if(row.isDirectory())await visit(file);else if(row.name.endsWith('.java')){const original=await fs.readFile(file,'utf8');if(adaptInputs(original,row.name)!==original)count++;}}}
+await visit(root);assert.ok(count>=20);
+console.log(JSON.stringify({status:'PASS',checks:16,sourceClassesAdapted:count,scope:'Exact source translation only. Full Minecraft compilation and gameplay remain required.'}));

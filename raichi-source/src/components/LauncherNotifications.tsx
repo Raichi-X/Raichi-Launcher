@@ -1,0 +1,16 @@
+import{translateUi as tr}from'../state/locale';
+import {useEffect,useRef,useState} from 'react';
+import {Bell,Check,TriangleAlert,X} from 'lucide-react';
+import {request,useWorkspace} from '../state/workspace';
+import {notificationPolicy,noticeSelected,type LauncherNotice} from '../shared/notifications';
+import type {Profile} from '../shared/contracts';
+import '../styles/launcher-notifications.css';
+type VisibleNotice=LauncherNotice&{expiresAt:number};
+export function LauncherNotifications({onOpen}:{onOpen:(profile:Profile)=>void}){
+ const {workspace}=useWorkspace(),policy=notificationPolicy(workspace?.preferences.notificationPolicy);const[notices,setNotices]=useState<VisibleNotice[]>([]);const current=useRef({workspace,policy,onOpen});current.current={workspace,policy,onOpen};
+ useEffect(()=>{let live=true,busy=false,again=false,sequence:number|undefined;const load=async()=>{if(busy){again=true;return;}busy=true;try{do{again=false;const feed=await request('notifications:list',undefined);if(!live)return;if(sequence===undefined){sequence=feed.sequence;continue;}const previous=sequence;sequence=feed.sequence;const settings=current.current.policy;if(settings.inApp){const added=feed.events.filter(row=>row.sequence>previous&&noticeSelected(settings,row));if(added.length)setNotices(rows=>[...rows,...added.map(row=>({...row,expiresAt:Date.now()+settings.seconds*1000}))].slice(-3));}}while(again&&live);}catch{/* The activity inbox remains available if the alert feed cannot be reached. */}finally{busy=false;}};void load();const off=window.raichi?.onNotificationsChanged?.(()=>void load());const open=window.raichi?.onNotificationOpen?.(profileId=>{const profile=current.current.workspace?.profiles.find(row=>row.id===profileId);if(profile)current.current.onOpen(profile);});return()=>{live=false;off?.();open?.();};},[]);
+ useEffect(()=>{if(!policy.inApp)setNotices([]);},[policy.inApp]);
+ useEffect(()=>{const timers=notices.map(row=>window.setTimeout(()=>setNotices(items=>items.filter(item=>item.sequence!==row.sequence)),Math.max(0,row.expiresAt-Date.now())));return()=>timers.forEach(timer=>clearTimeout(timer));},[notices,policy.seconds]);
+ if(!policy.inApp||!notices.length)return null;
+ return <aside className="launcher-notice-stack" data-position={policy.position} aria-label={tr("Launcher alerts")}>{notices.map(notice=><article className={'launcher-notice '+notice.severity} key={notice.sequence} role={notice.severity==='error'?'alert':'status'}><span className="launcher-notice-icon">{notice.severity==='error'?<TriangleAlert size={19}/>:notice.severity==='success'?<Check size={19}/>:<Bell size={19}/>}</span><div><strong>{notice.title}</strong><p>{notice.message}</p>{notice.profileId&&current.current.workspace?.profiles.some(row=>row.id===notice.profileId)&&<button className="text-button" onClick={()=>{const profile=current.current.workspace?.profiles.find(row=>row.id===notice.profileId);if(profile)onOpen(profile);setNotices(rows=>rows.filter(row=>row.sequence!==notice.sequence));}}>{tr("Open profile")}</button>}</div><button className="icon-button" aria-label={'Dismiss alert '+notice.title} onClick={()=>setNotices(rows=>rows.filter(row=>row.sequence!==notice.sequence))}><X size={15}/></button></article>)}</aside>;
+}

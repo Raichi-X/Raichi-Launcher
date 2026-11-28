@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "raichi-client",
+  "version": "${version}",
+  "name": "Raichi Client",
+  "description": "Raichi settings and HUD for Minecraft ${minecraft}",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["in.raichi.client.legacy.RaichiLegacyClient"]
+  },
+  "mixins": ["raichi-legacy.client.mixins.json"],
+  "depends": {
+    "minecraft": "=${minecraft}",
+    "fabricloader": ">=${loader}",
+    "java": ">=8"
+  }
+}

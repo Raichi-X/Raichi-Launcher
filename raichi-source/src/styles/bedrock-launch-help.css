@@ -1,0 +1,11 @@
+.bedrock-launch-help {display:flex;flex-direction:column;gap:18px;line-height:1.65;font-size:13px}
+.bedrock-launch-help p {margin:0;color:var(--muted)}
+.bedrock-launch-help h3 {margin:0;color:var(--text);font-size:16px;line-height:1.4}
+.bedrock-license-heading {display:flex;gap:13px;align-items:flex-start}
+.bedrock-license-heading svg {flex:none;color:#b2c5ff}
+.bedrock-license-heading p {margin-top:8px}
+.bedrock-launch-help ol {margin:0;padding-left:22px;color:var(--muted);display:flex;flex-direction:column;gap:10px}
+.bedrock-help-actions {display:flex;flex-wrap:wrap;gap:10px}
+.bedrock-help-error {color:var(--danger,#ed818d)!important}
+.bedrock-license-action {display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 20px;color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:600px){.bedrock-license-action{align-items:flex-start;flex-direction:column}}

@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "in.raichi.client.legacy.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": ["HudMixin", "KeyboardMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

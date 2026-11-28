@@ -1,0 +1,37 @@
+plugins {
+    id 'fabric-loom' version '1.14.10'
+}
+
+group = 'in.raichi.client'
+def targetVersion = providers.gradleProperty('minecraft_version').getOrElse('1.16.1')
+def targetMappings = providers.gradleProperty('yarn_mappings').getOrElse('1.16.1+build.21')
+def targetLoader = providers.gradleProperty('loader_version').getOrElse('0.20.1')
+version = providers.gradleProperty('mod_version').getOrElse('0.1.0-legacy.1')
+def verificationClient = providers.gradleProperty('verification_client_version').getOrElse('none')
+if (!(targetVersion ==~ /1\.16(?:\.[1-5])?/) || !targetMappings.startsWith(targetVersion + '+build.') || !(targetLoader ==~ /\d+\.\d+\.\d+/)) {
+    throw new GradleException('Choose an exact reviewed Minecraft 1.16-series target, matching Yarn mappings and stable Fabric Loader.')
+}
+base { archivesName = verificationClient == 'none' ? 'raichi-client' : 'raichi-verification' }
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${targetVersion}"
+    mappings "net.fabricmc:yarn:${targetMappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${targetLoader}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 8
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('processResources') {
+    inputs.properties(version: project.version, minecraft: targetVersion, loader: targetLoader, client_version: verificationClient)
+    filesMatching('fabric.mod.json') { expand version: project.version, minecraft: targetVersion, loader: targetLoader, client_version: verificationClient }
+}
+
+tasks.named('jar') { archiveClassifier = 'dev' }

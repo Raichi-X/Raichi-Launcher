@@ -1,0 +1,9 @@
+name = "raichi-skin-network"
+main = "worker.mjs"
+compatibility_date = "2026-10-16"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "raichi-skin-network"
+database_id = ""

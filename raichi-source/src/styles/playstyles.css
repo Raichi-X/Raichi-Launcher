@@ -1,0 +1,48 @@
+.playstyle-menu { display: inline-flex; align-items: center; gap: 5px; flex: 0 1 auto; min-width: 0; }
+.playstyle-picker { position: relative; min-width: 0; }
+.playstyle-select {
+  display: grid; grid-template-columns: minmax(0, 1fr) 14px; align-items: center;
+  gap: 2px 7px; padding: 5px 10px; min-height: 38px; width: clamp(154px, 19vw, 215px);
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+  font: inherit; font-size: 12px; text-align: start; color: var(--text); cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.playstyle-select span { grid-column: 1; grid-row: 1; color: var(--muted); font-size: 10px; }
+.playstyle-select strong { grid-column: 1; grid-row: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 640; }
+.playstyle-select svg { grid-column: 2; grid-row: 1 / span 2; color: var(--muted); pointer-events: none; transition: transform 150ms ease; }
+.playstyle-select[aria-expanded=true] svg { transform: rotate(180deg); }
+.playstyle-select:hover, .playstyle-select[aria-expanded=true] { border-color: var(--accent-border); }
+.playstyle-menu button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.playstyle-options { position: relative; }
+.playstyle-options > .icon-button { background: var(--surface); border: 1px solid var(--border); }
+.playstyle-options-panel, .playstyle-picker-panel {
+  display: grid; position: absolute; z-index: 20; inset: calc(100% + 6px) 0 auto auto;
+  width: max-content; min-width: 165px; padding: 5px; border: 1px solid var(--border);
+  border-radius: 12px; background: var(--surface); box-shadow: 0 8px 25px #0006;
+  animation: playstyle-menu-in 155ms cubic-bezier(.2,.7,.2,1) both;
+}
+.playstyle-options-panel .button { justify-content: flex-start; padding: 8px 10px; }
+.playstyle-picker-panel { inset-inline: 0 auto; width: max(100%, 220px); max-height: min(250px, 35vh); overflow: auto; }
+.playstyle-picker-panel button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 9px; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; text-align: start; }
+.playstyle-picker-panel button[aria-selected=true] { background: var(--accent-soft); color: var(--text); }
+.playstyle-picker-panel button:hover { border-color: var(--border); color: var(--text); }
+.playstyle-picker-panel button svg { flex: none; color: var(--accent); }
+.playstyle-pinned { margin-bottom: 3px; padding-bottom: 3px; border-bottom: 1px solid var(--border); }
+.playstyle-pinned > span { display: flex; align-items: center; gap: 5px; padding: 5px 9px; color: var(--muted); font-size: 10px; }
+.playstyle-picker-section { border-top: 1px solid var(--border); margin-top: 3px; padding-top: 3px; }
+@keyframes playstyle-menu-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.reduce-motion :is(.playstyle-options-panel,.playstyle-picker-panel,.playstyle-select,.playstyle-select svg) { animation: none; transition: none; }
+@media (prefers-reduced-motion:reduce) { :is(.playstyle-options-panel,.playstyle-picker-panel,.playstyle-select,.playstyle-select svg) { animation: none; transition: none; } }
+.playstyle-form, .playstyle-setups, .playstyle-download { display: grid; gap: 12px; }
+.playstyle-manage { width: min(720px, calc(100vw - 32px)); }
+.playstyle-setups article { border: 1px solid var(--border); padding: 13px; border-radius: 12px; }
+.playstyle-setups article p { margin: 4px 0; }
+.playstyle-setups .path-label { margin-bottom: 8px; overflow-wrap: anywhere; }
+.playstyle-inline-form { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; margin-top: 8px; }
+.playstyle-inline-form label { flex: 1 1 160px; }
+.playstyle-files { display: grid; gap: 7px; margin: 8px 0; padding: 0; list-style: none; }
+.playstyle-files li { display: grid; gap: 4px; overflow-wrap: anywhere; }
+.playstyle-download progress { width: 100%; }
+.profile-detail-hero:has(.playstyle-menu[data-open]:not([data-open=''])), .raichi-java-home:has(.playstyle-menu[data-open]:not([data-open=''])) { overflow: visible; z-index: 4; }
+.profile-detail-hero:has(.playstyle-menu[data-open]:not([data-open=''])) > .profile-detail-artwork { border-radius: inherit; }
+.profile-detail-hero .profile-detail-actions:has(.playstyle-menu) { flex-wrap: wrap; }

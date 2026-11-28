@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "in.raichi.client.next.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["LocalPlayerSkinMixin", "OwnPlayerInfoSkinMixin"],
+  "injectors": {"defaultRequire": 1}
+}

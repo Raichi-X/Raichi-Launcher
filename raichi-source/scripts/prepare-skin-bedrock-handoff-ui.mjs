@@ -1,0 +1,16 @@
+import {promises as fs} from 'node:fs';
+let source=await fs.readFile('scripts/check-skin-handoff-ui-v68.mjs','utf8');
+source=source.replaceAll('skin-handoff-ui-v68','skin-bedrock-handoff-ui').replace("source:'created',launch:","source:'created',gameDirectory:'C:/Fixture/Skin',client:true,launch:");
+source=source.replace("import {Skins} from './src/pages/Skins';","import {Skins} from './src/pages/Skins';import {appliedSkinBinding} from './src/shared/applied-skin';");
+source=source.replace("case'skins:list':","case'skins:applied':value={profileId:profile.id,binding:appliedSkinBinding(profile),revision:'none',enabled:false,source:'none',model:'classic',target:'profile',serverAddresses:[]};break;case'skins:list':");
+source=source.replace("case'skins:exportPng':","case'skins:exportBedrock':case'skins:exportPng':").replace("name:'Forest traveler',model:'slim'};break;case'skins:openOfficial'","name:'Forest traveler',model:'slim',importRequested:channel==='skins:exportBedrock'&&input.action==='import'};break;case'skins:openOfficial'");
+const begin=source.indexOf("await click('Bedrock Edition');"),end=source.indexOf("await click('Raichi network');",begin);if(begin<0||end<0)throw Error('Known old fixture section not found');
+source=source.slice(0,begin)+String.raw`
+await click('Bedrock Edition');check(!document.querySelector('[role="status"]')&&document.querySelector('.skin-official-steps').textContent.includes('Dressing Room'),'Changing edition clears stale messages and shows the Bedrock selection step.');
+await click('Save Bedrock pack');check(calls.at(-1).channel==='skins:exportBedrock'&&calls.at(-1).input.action==='save'&&calls.at(-1).input.id==='fixture-skin','Save Bedrock pack requests the selected skin through its typed pack route');
+await click('Import into Minecraft');check(calls.at(-1).channel==='skins:exportBedrock'&&calls.at(-1).input.action==='import'&&document.querySelector('[role="status"]').textContent.includes('Select it in Dressing Room'),'One-click import requests the selected pack and describes the remaining actual game selection');
+exportMode='error';await click('Import into Minecraft');check(document.querySelector('[role="alert"]').textContent.includes('disk unavailable'),'Pack preparation failures remain visible without an equipped-skin claim');
+exportMode='cancel';await click('Save Bedrock pack');check(document.querySelector('[role="status"]').textContent.includes('canceled'),'Canceling pack save reports cancellation');
+exportMode='pending';const exports=count('skins:exportBedrock');button('Import into Minecraft').click();await wait(()=>button('Preparing…')?.disabled,'Busy pack sharing missing');check(button('Java Edition').disabled&&button('Bedrock Edition').disabled&&button('Save Bedrock pack').disabled,'An active pack operation locks edition and save actions');button('Preparing…').click();await new Promise(r=>setTimeout(r,25));check(count('skins:exportBedrock')===exports+1,'Busy import prevents duplicate pack requests');exportMode='saved';releaseExport();await wait(()=>button('Import into Minecraft')&&!button('Import into Minecraft').disabled,'Pack sharing did not finish');
+`+source.slice(end);
+await fs.writeFile('scripts/check-skin-bedrock-handoff-ui.mjs',source);

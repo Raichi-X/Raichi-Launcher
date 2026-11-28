@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "builds": [
+    {
+      "minecraft": "1.21.11",
+      "loader": "fabric",
+      "file": "fabric/1.21.11/raichi-client-1.21.11.jar",
+      "filename": "raichi-client-1.21.11.jar",
+      "sha256": "853279774b259ecc34e5f950bfc0d6f43ab0e10358c24a0e775f95407a29cc50",
+      "clientVersion": "0.7.0-premium-preview.18",
+      "minimumLoader": "0.18.4",
+      "javaMajor": 21,
+      "status": "startup-verified",
+      "capabilities": [
+        "create-world"
+      ]
+    },
+    {
+      "minecraft": "1.21.10",
+      "loader": "fabric",
+      "file": "fabric/1.21.10/raichi-client-1.21.10.jar",
+      "filename": "raichi-client-1.21.10.jar",
+      "sha256": "2fa6a4c9b6084218d6f5d36464794d1478983af167f56f19beb35b02ecc31437",
+      "clientVersion": "0.7.0-premium-preview.18-mc1.21.10",
+      "minimumLoader": "0.18.4",
+      "javaMajor": 21,
+      "status": "startup-verified",
+      "capabilities": [
+        "create-world"
+      ]
+    },
+    {
+      "minecraft": "1.16.1",
+      "loader": "fabric",
+      "file": "fabric/1.16.1/raichi-client-1.16.1.jar",
+      "filename": "raichi-client-1.16.1.jar",
+      "sha256": "1a51612f76f3a70ec19ba4e29585a7fef8a762c882786a23d7a7d985474440f7",
+      "clientVersion": "0.1.0-legacy.1",
+      "minimumLoader": "0.20.1",
+      "javaMajor": 8,
+      "status": "startup-verified",
+      "capabilities": []
+    },
+    {
+      "minecraft": "1.21.9",
+      "loader": "fabric",
+      "file": "fabric/1.21.9/raichi-client-1.21.9.jar",
+      "sha256": "78d6cc43b8c3948e1529f14f2690ad5b1706cb925ddb98b9df4e793d01e14d0f",
+      "clientVersion": "0.7.0-premium-preview.18-mc1.21.9",
+      "minimumLoader": "0.18.4",
+      "javaMajor": 21,
+      "capabilities": [
+        "create-world"
+      ],
+      "filename": "raichi-client-1.21.9.jar",
+      "status": "startup-verified"
+    },
+    {
+      "minecraft": "26.3",
+      "loader": "fabric",
+      "file": "fabric/26.3/raichi-client-26.3.jar",
+      "sha256": "f7459c03c6f8fe9dc8f34f78e2437debc6897f6b35b9ed4f259d6c60e5ec7eb6",
+      "clientVersion": "0.2.0-hud-mc26.3",
+      "minimumLoader": "0.19.3",
+      "javaMajor": 25,
+      "capabilities": [],
+      "filename": "raichi-client-26.3.jar",
+      "status": "startup-verified"
+    },
+    {
+      "minecraft": "26.2",
+      "loader": "fabric",
+      "file": "fabric/26.2/raichi-client-26.2.jar",
+      "sha256": "335edd5033f3468e56595de1611e738dc2f903cc594bc609bab3c25a354a3e16",
+      "clientVersion": "0.2.0-hud-mc26.2",
+      "minimumLoader": "0.20.1",
+      "javaMajor": 25,
+      "capabilities": [],
+      "filename": "raichi-client-26.2.jar",
+      "status": "startup-verified"
+    }
+  ]
+}

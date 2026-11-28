@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible Raichi problem
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Remove access tokens, personal paths, usernames and private server details before sharing logs. Report security issues privately using SECURITY.md."
+  - type: input
+    id: version
+    attributes:
+      label: Raichi version or commit
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Windows version, Minecraft version, loader, RAM and graphics adapter
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized log or screenshots (optional)

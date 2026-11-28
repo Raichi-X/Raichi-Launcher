@@ -1,0 +1,269 @@
+{
+  "repository": "https://github.com/microsoft/fluentui-system-icons",
+  "commit": "82ecf7cbdb43684403c7125efa160be04a33dca5",
+  "license": "MIT",
+  "assets": [
+    {
+      "name": "Library",
+      "asset": "fluent-library",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Library/SVG/ic_fluent_library_32_color.svg",
+      "svgSha256": "b7b90660d92f7ef96ca0002afbddc7a4f2f5f93da73454345e413fd9edd1ed5c",
+      "pngSha256": "c900d5a6264c4ec69b63bac4739ba9c01bf79d4d81d79964ebcebd9cd9411041"
+    },
+    {
+      "name": "Apps List Detail",
+      "asset": "fluent-apps-list-detail",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Apps%20List%20Detail/SVG/ic_fluent_apps_list_detail_32_color.svg",
+      "svgSha256": "577092e2d8631dafdac72752234f1e5219954b5e012a3dfddae17f7986c9377c",
+      "pngSha256": "4fbdb23cdbbe9559c5966a62c638df1de42e98e3b7a03d3f18fd0ff3bd308a22"
+    },
+    {
+      "name": "Laptop",
+      "asset": "fluent-laptop",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Laptop/SVG/ic_fluent_laptop_32_color.svg",
+      "svgSha256": "f3faaeccb5dfb693f99a0c2288388b5c97806669d6504e6e23526e1f0abca64e",
+      "pngSha256": "8da3fe11b13acd40cd7027652c20825781bcaa2aaeaa5613376d07fefc535e59"
+    },
+    {
+      "name": "Options",
+      "asset": "fluent-options",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Options/SVG/ic_fluent_options_32_color.svg",
+      "svgSha256": "b3f1ae085c2dbcc94cb799eb2bb01c5d5b4aa8690b88931f94e07a5ca9a7da3e",
+      "pngSha256": "c76a2e92db953d1642b72b14e34fcfac26f1588db4cc0706206ce4e7c3cfac8e"
+    },
+    {
+      "name": "Puzzle Piece",
+      "asset": "fluent-puzzle-piece",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Puzzle%20Piece/SVG/ic_fluent_puzzle_piece_32_color.svg",
+      "svgSha256": "68065e16a08f71869c475a234859590860841c171f88ac170a450ac14186afbe",
+      "pngSha256": "4cb85dc668f03babee40b516aed7140f45c4a21e6694e8fd03cdb67c7de2786e"
+    },
+    {
+      "name": "Person",
+      "asset": "fluent-person",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Person/SVG/ic_fluent_person_32_color.svg",
+      "svgSha256": "4338bc2b1a5ebdd6b02c5d1330601ed916a1c0f799d6e6de80b205c6e840a8aa",
+      "pngSha256": "d16ee519ec0fbf614d2fdf6acda19661925387160d822ec417aa1b09e0bd8045"
+    },
+    {
+      "name": "Location Ripple",
+      "asset": "fluent-location-ripple",
+      "originalSize": 24,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Location%20Ripple/SVG/ic_fluent_location_ripple_24_color.svg",
+      "svgSha256": "67e429323e08f81c65791e996458388749e93d1f18a813e76ebaca1280ede126",
+      "pngSha256": "fce6718eb486c5ca730566f24a18b558551d64624d4f3d3ed09dec7722901acf"
+    },
+    {
+      "name": "Gauge",
+      "asset": "fluent-gauge",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Gauge/SVG/ic_fluent_gauge_32_color.svg",
+      "svgSha256": "9cead7cf604f99c61df754ae9a79ba7be62ca5ece728e4bf2b4e7f1f0f3545b5",
+      "pngSha256": "1182f0dbc294e823ceee89dbc77a4444fed0218c7dd0596153c734ea98468f8b"
+    },
+    {
+      "name": "WiFi",
+      "asset": "fluent-wifi",
+      "originalSize": 24,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/WiFi/SVG/ic_fluent_wifi_24_color.svg",
+      "svgSha256": "95c6ac7abf9ee00105c3b4a35d4a4fe106419399b47f3aaa5dd55056504fb4e1",
+      "pngSha256": "d519e1cb421d054d6b6d4724669bc3ed800da7936a25a1aac897050a5f706272"
+    },
+    {
+      "name": "Data Line",
+      "asset": "fluent-data-line",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Data%20Line/SVG/ic_fluent_data_line_32_color.svg",
+      "svgSha256": "9f9e7112d2362e2b4afc377905e66b8833193f652cae1575fb076fe5e2bce313",
+      "pngSha256": "5ce10f092f7db3aad948bbf11bd1bfe909bae2de3b169361099b094425656ff3"
+    },
+    {
+      "name": "Molecule",
+      "asset": "fluent-molecule",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Molecule/SVG/ic_fluent_molecule_32_color.svg",
+      "svgSha256": "e37546734d2c08d78fece2397e0941e4b0cb5c769f8b3ed0518eb2b80e78df41",
+      "pngSha256": "c19735834326d12e5072abdbe17bc5c8ea86cb19d437d07ab8fdc70de429e3c2"
+    },
+    {
+      "name": "Shield",
+      "asset": "fluent-shield",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Shield/SVG/ic_fluent_shield_32_color.svg",
+      "svgSha256": "f36ea7fdb1640cc4dd1354a1281b5a8d962551615c5ad1e88f74ac24c32ac89d",
+      "pngSha256": "a0d334ab9bd88524fda29560160f1353cd3893cc282479af546c52a5b9f70065"
+    },
+    {
+      "name": "Globe",
+      "asset": "fluent-globe",
+      "originalSize": 24,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Globe/SVG/ic_fluent_globe_24_color.svg",
+      "svgSha256": "b726489c1c3e0438b0d9f2d85495643c1e1d8dbaf44613290baf3efce115fd34",
+      "pngSha256": "538815a321020ecdb0dcc4879b7bef8fac19387886151ec6da61bba74ee7ad82"
+    },
+    {
+      "name": "Clock",
+      "asset": "fluent-clock",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Clock/SVG/ic_fluent_clock_32_color.svg",
+      "svgSha256": "7ab3a432d554508073f36ab2880f64540e7d3cc98f4ce74f8be2024512a30ea1",
+      "pngSha256": "a92f322ed845b5c2a2c3cd7944043b44dc403ee22c05362b5bbcda3b6b6df15f"
+    },
+    {
+      "name": "Fast Forward Circle",
+      "asset": "fluent-fast-forward-circle",
+      "originalSize": 24,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Fast%20Forward%20Circle/SVG/ic_fluent_fast_forward_circle_24_color.svg",
+      "svgSha256": "303d60e117e02b301ffece03dc9d4582dfdc3425217287fdb08e8ec089036308",
+      "pngSha256": "c4f954220601c3a022f664e2bbe5997493cfcd71ccb50c306ef36f34ee4a2946"
+    },
+    {
+      "name": "Clock Alarm",
+      "asset": "fluent-clock-alarm",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Clock%20Alarm/SVG/ic_fluent_clock_alarm_32_color.svg",
+      "svgSha256": "d25330be63719d826c8bf9c0be71baee708755bca8b6f0a7b0e0508e23f46918",
+      "pngSha256": "a955c026d9ec776181768929c1622e0e3af820eaacede5cf9cfc39560ae4b5d9"
+    },
+    {
+      "name": "Chat",
+      "asset": "fluent-chat",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Chat/SVG/ic_fluent_chat_32_color.svg",
+      "svgSha256": "67e3651b7956e5f5d6b2d231e006e2618938b8908a32bf6d7dc48063cc44071a",
+      "pngSha256": "0d197ea74684da1cfe7065ede73c40d6b34d3b6f8ec851f8994e8488ad27a1c2"
+    },
+    {
+      "name": "Flag",
+      "asset": "fluent-flag",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Flag/SVG/ic_fluent_flag_32_color.svg",
+      "svgSha256": "28031362973d8b7a7d530e7afa2b9b854b9fb67f4f6e362db95b87218fce6555",
+      "pngSha256": "a0824f210faac48af5ce599468165f91d35cb0c30b4afe3ceff65d7ff7e34fcc"
+    },
+    {
+      "name": "Database",
+      "asset": "fluent-database",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Database/SVG/ic_fluent_database_32_color.svg",
+      "svgSha256": "1edad528e1d93ceb731abf12548e78bb1c2932d186d2575e692a0003c1d29614",
+      "pngSha256": "b48272e38198853f371d12a2389e252eb81e458c774708b00e5526d21fdb7f2b"
+    },
+    {
+      "name": "Toolbox",
+      "asset": "fluent-toolbox",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Toolbox/SVG/ic_fluent_toolbox_32_color.svg",
+      "svgSha256": "def1aa2882dec05cba1501fb7bbb12572f238d5fdc9624eade98b86c517146b0",
+      "pngSha256": "440423c6a67b9f8867cca40436fd8f61b0e397141fa00868d2d9a28774e274d7"
+    },
+    {
+      "name": "Star",
+      "asset": "fluent-star",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Star/SVG/ic_fluent_star_32_color.svg",
+      "svgSha256": "539048067ba997fe81e38fd5c464e04f5f2de43f783b02aff266b5fbf4c8becc",
+      "pngSha256": "9c0ed0b55ddacf36071da1774f4fb2f370b28d7d4a55059f468ff5f4734f5e77"
+    },
+    {
+      "name": "Mic",
+      "asset": "fluent-mic",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Mic/SVG/ic_fluent_mic_32_color.svg",
+      "svgSha256": "654aa1d012c0c4e514c6d7f412bbbb1c63cb871d18d350c08f4349e902e044f7",
+      "pngSha256": "ccb839d984a04170be3bb6b064cd771d88b7aabd5874a6ca13ca27b9d26f8c65"
+    },
+    {
+      "name": "Video",
+      "asset": "fluent-video",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Video/SVG/ic_fluent_video_32_color.svg",
+      "svgSha256": "240a557d95b8f80da9db8fcd3c0bc899a6815c295e4ea7b3c3ae0322f1da8069",
+      "pngSha256": "640376e08b309f7188d1a4ac602d89d488986b4de3e0deb8e0235557423dd904"
+    },
+    {
+      "name": "Camera",
+      "asset": "fluent-camera",
+      "originalSize": 24,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Camera/SVG/ic_fluent_camera_24_color.svg",
+      "svgSha256": "3189229c9c923c89ab1bf394e31c25c48245619b21828b710129240061597ce6",
+      "pngSha256": "2a71eb3cebcf2bf4b85cb52ece04236adc08e98a738eade6b17ae3bb4624fb6e"
+    },
+    {
+      "name": "Game Chat",
+      "asset": "fluent-game-chat",
+      "originalSize": 20,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Game%20Chat/SVG/ic_fluent_game_chat_20_color.svg",
+      "svgSha256": "762b5bad527b6e0143c7842ab48ae9d5205d50f37f869e1577164d54a27b0c17",
+      "pngSha256": "c9b1403be3ced132e58b656239ca6bc20ea83f10723668fd4384e122cfc84dba"
+    },
+    {
+      "name": "Image",
+      "asset": "fluent-image",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Image/SVG/ic_fluent_image_32_color.svg",
+      "svgSha256": "a508c2123dcbe8ae4622c5fa4d2c9f7c080916c39e4cc8672be6f2e1fd4dab16",
+      "pngSha256": "ef3e3f105d7bcad118685c6e579c07bf3ba14e57ca2e521f09b379a73c196c5f"
+    },
+    {
+      "name": "Table",
+      "asset": "fluent-table",
+      "originalSize": 32,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/82ecf7cbdb43684403c7125efa160be04a33dca5/assets/Table/SVG/ic_fluent_table_32_color.svg",
+      "svgSha256": "e90f2bfffbfd7ad871a9c5014630e8d13c585718c28821622be7d0c830703f45",
+      "pngSha256": "68c74d6a9804ddfbd9dcf054b8ad6e7dfcd5e1b3ad0727ac6e7c5c1eab6a8df0"
+    }
+  ],
+  "mapping": {
+    "monitor": "fluent-laptop",
+    "layout-dashboard": "fluent-apps-list-detail",
+    "sliders-horizontal": "fluent-options",
+    "layers": "fluent-library",
+    "person-standing": "fluent-person",
+    "map-pin": "fluent-location-ripple",
+    "puzzle": "fluent-puzzle-piece",
+    "gauge": "fluent-gauge",
+    "activity": "fluent-data-line",
+    "signal": "fluent-wifi",
+    "shield": "fluent-shield",
+    "flask-conical": "fluent-molecule",
+    "timer": "fluent-clock-alarm",
+    "compass": "fluent-globe",
+    "map": "fluent-globe",
+    "move-right": "fluent-fast-forward-circle",
+    "clock-3": "fluent-clock",
+    "cpu": "fluent-database",
+    "backpack": "fluent-toolbox",
+    "message-square": "fluent-chat",
+    "flag": "fluent-flag",
+    "server": "fluent-database",
+    "video": "fluent-video",
+    "mic": "fluent-mic",
+    "clapperboard": "fluent-camera",
+    "settings-2": "fluent-options",
+    "sparkles": "fluent-star",
+    "grid-2x2": "fluent-table",
+    "category-hud": {
+      "original": "Gauge",
+      "colored": true
+    },
+    "category-gameplay": {
+      "original": "Game Chat",
+      "colored": true
+    },
+    "category-visuals": {
+      "original": "Image",
+      "colored": true
+    },
+    "category-client": {
+      "original": "Options",
+      "colored": true
+    }
+  }
+}

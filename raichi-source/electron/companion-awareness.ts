@@ -1,0 +1,9 @@
+import {companionPages,companionActionLabels,type CompanionAwarenessInput,type CompanionAwareness} from '../src/shared/companion-awareness';
+/** Direct launcher state only. No screen capture, text fields, file names or paths. */
+export class CompanionAwarenessService {
+ private page:CompanionAwarenessInput['page']='home';private selected?:string;private events:{kind:keyof typeof companionActionLabels;at:number}[]=[];
+ constructor(private exists:(id:string)=>boolean,private now=Date.now){}
+ update(value:CompanionAwarenessInput){if(!value||Object.keys(value).some(key=>!['page','profileId','action'].includes(key))||!companionPages.includes(value.page)||value.profileId!==undefined&&(typeof value.profileId!=='string'||value.profileId.length>80||!this.exists(value.profileId))||value.action!==undefined&&!Object.hasOwn(companionActionLabels,value.action))throw Error('Unsupported launcher companion context.');this.page=value.page;this.selected=value.profileId;if(value.action){const last=this.events.at(-1),time=this.now();if(!last||last.kind!==value.action||time-last.at>1500)this.events=[...this.events,{kind:value.action,at:time}].slice(-8);}return{accepted:true as const};}
+ profileId(){return this.selected;}
+ snapshot(sessions:{profileId:string;state:string}[],downloads:{state:string}[]):CompanionAwareness{const now=this.now(),game=sessions.filter(row=>row.profileId===this.selected).at(-1),state=game?.state??'not-running';return{page:this.page,recentActions:this.events.filter(event=>now-event.at<10*60_000).map(event=>({action:companionActionLabels[event.kind],secondsAgo:Math.max(0,Math.round((now-event.at)/1000))})),downloads:{active:downloads.filter(row=>['queued','downloading','verifying','installing'].includes(row.state)).length,failed:downloads.filter(row=>row.state==='failed').length},game:{state,active:['checking','resolving','preparing','starting','running'].includes(state)}};}
+}

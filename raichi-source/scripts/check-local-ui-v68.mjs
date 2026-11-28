@@ -1,0 +1,16 @@
+import {promises as fs} from 'node:fs';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+import {spawn} from 'node:child_process';
+const base=path.resolve('../checks');await fs.mkdir(base,{recursive:true});
+const fixture=await fs.mkdtemp(path.join(base,'local-ui-v68-')),workspace=path.join(fixture,'workspace');
+await fs.mkdir(path.join(workspace,'skins'),{recursive:true});
+const skinFile=path.join(workspace,'skins/package-check.png');await fs.copyFile('public/skinviewer/default-skin.png',skinFile);
+await fs.writeFile(path.join(workspace,'skins-v1.json'),JSON.stringify([{id:'package-check-skin',name:'Package check skin',model:'classic',favorite:false,source:'Isolated check fixture',file:skinFile}]));
+const env={...process.env,RAICHI_PREVIEW_DATA:workspace,LOCALAPPDATA:path.join(fixture,'local'),APPDATA:path.join(fixture,'roaming')};delete env.ELECTRON_RUN_AS_NODE;
+const require=createRequire(import.meta.url);
+await new Promise((resolve,reject)=>{const child=spawn(require('electron'),['.','--check-package'],{cwd:process.cwd(),env,windowsHide:true,stdio:['ignore','pipe','pipe']});let output='';for(const stream of [child.stdout,child.stderr])stream.on('data',data=>output=(output+data.toString()).slice(-12000));const timer=setTimeout(()=>{child.kill();reject(new Error('Local UI check timed out: '+output));},120000);child.once('error',error=>{clearTimeout(timer);reject(error);});child.once('exit',code=>{clearTimeout(timer);code===0?resolve():reject(new Error('Local UI check failed: '+code+' '+output));});});
+const report=JSON.parse(await fs.readFile(path.join(workspace,'package-startup-check.json'),'utf8'));
+report.fixture=fixture;report.scope='Current local renderer + Electron build in an isolated workspace. Final packaged executable is checked separately.';
+await fs.writeFile(path.resolve('../verification/local-ui-v68.json'),JSON.stringify(report,null,2));
+console.log(JSON.stringify(report));

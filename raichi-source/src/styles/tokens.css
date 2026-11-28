@@ -1,0 +1,102 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url(/fonts/DM-Sans-Regular.ttf) format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url(/fonts/DM-Sans-Medium.ttf) format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url(/fonts/DM-Sans-SemiBold.ttf) format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url(/fonts/DM-Sans-Bold.ttf) format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(/fonts/Inter-Regular.ttf) format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(/fonts/Inter-Medium.ttf) format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(/fonts/Inter-SemiBold.ttf) format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(/fonts/Inter-Bold.ttf) format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --canvas:#101116;
+  --surface:#18191f;
+  --surface-raised:#202128;
+  --surface-hover:#272831;
+  --border:#30313b;
+  --border-subtle:#25262e;
+  --text:#edeef3;
+  --muted:#b1b3c0;
+  --faint:#777b8d;
+  --accent:#aa85ff;
+  --accent-hover:#bd9fff;
+  --accent-soft:#aa85ff18;
+  --accent-border:#aa85ff50;
+  --success:#70d4b0;
+  --danger:#ed818d;
+  --radius-sm:8px;
+  --radius:12px;
+  --radius-lg:18px;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+  --space-8:32px;
+  --fast:150ms;
+  --normal:200ms;
+  --panel:240ms;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --font:Inter,system-ui,sans-serif;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--canvas);
+}
+.reduce-motion {
+  --fast:0ms;
+  --normal:0ms;
+  --panel:0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fast:0ms;
+    --normal:0ms;
+    --panel:0ms;
+  }
+  * {
+    animation-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,14 @@
+import {promises as fs} from 'node:fs';
+import path from 'node:path';
+import {spawn} from 'node:child_process';
+import {verifyPackage} from './verify-package.mjs';
+const meta=JSON.parse(await fs.readFile('package.json','utf8'));
+const appDirectory=path.resolve(process.argv[2]??path.join(meta.build.directories.output,'win-unpacked'));
+const integrity=verifyPackage(appDirectory),base=path.resolve('../checks');await fs.mkdir(base,{recursive:true});
+const fixture=await fs.mkdtemp(path.join(base,'visible-startup-v67-')),workspace=path.join(fixture,'workspace');
+const env={...process.env,RAICHI_PREVIEW_DATA:workspace,LOCALAPPDATA:path.join(fixture,'local'),APPDATA:path.join(fixture,'roaming')};delete env.ELECTRON_RUN_AS_NODE;
+const binary=path.join(appDirectory,meta.build.productName+'.exe');
+await new Promise((resolve,reject)=>{const child=spawn(binary,['--check-visible-startup'],{cwd:process.cwd(),env,windowsHide:true,stdio:['ignore','pipe','pipe']});let output='';for(const stream of [child.stdout,child.stderr])stream.on('data',chunk=>output=(output+chunk.toString()).slice(-8000));const timer=setTimeout(()=>{child.kill();reject(new Error('Normal visible startup timed out: '+output));},60000);child.once('error',error=>{clearTimeout(timer);reject(error);});child.once('exit',code=>{clearTimeout(timer);code===0?resolve():reject(new Error('Visible startup failed: '+code+' '+output));});});
+const report=JSON.parse(await fs.readFile(path.join(workspace,'normal-visible-startup.json'),'utf8'));
+if(report.status!=='PASS'||report.version!==meta.version||report.offscreen||!report.visible)throw new Error('Visible startup report did not pass.');
+console.log(JSON.stringify({...report,archiveSha256:integrity.archiveSha256,fixture}));

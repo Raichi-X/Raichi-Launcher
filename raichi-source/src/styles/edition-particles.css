@@ -1,0 +1,25 @@
+/* One continuous directional reveal; a soft dune front covers the seam. */
+.edition-particle-front{position:fixed;z-index:3000;view-transition-name:edition-particles;width:280px;pointer-events:none;overflow:visible;color:#dbc69c}
+.edition-particle-front.to-java{color:#cdc0e2}
+.edition-particle-front>i{position:absolute;display:block;border-radius:50%;background:currentColor;box-shadow:0 0 3px currentColor}
+.edition-dune{position:absolute;inset:0;display:block;background:radial-gradient(ellipse at 50% 20%,currentColor,transparent 62%),radial-gradient(ellipse at 45% 72%,currentColor,transparent 67%);opacity:.27;mask-image:linear-gradient(90deg,transparent,#000 38%,#000 60%,transparent)}
+.edition-dune-far{inset:-4% -15%;opacity:.13;transform:skewX(-7deg)}
+.edition-dune-near{clip-path:polygon(37% 0,66% 0,56% 12%,76% 28%,59% 43%,69% 58%,49% 76%,63% 89%,47% 100%,26% 100%,37% 86%,23% 68%,36% 47%,22% 30%,39% 15%);opacity:.35}
+.to-java .edition-dune{transform:scaleX(-1)}
+::view-transition-group(edition-content),::view-transition-group(edition-navigation){animation:none!important}
+::view-transition-old(edition-content){animation:none!important;opacity:1;mix-blend-mode:normal}
+::view-transition-new(edition-content){animation:edition-reveal-ltr 1250ms cubic-bezier(.32,0,.18,1) both!important;opacity:1;mix-blend-mode:normal}
+html[data-edition-target=home]::view-transition-new(edition-content){animation-name:edition-reveal-rtl!important}
+::view-transition-old(edition-navigation){animation:edition-nav-leave 1250ms linear both!important;mix-blend-mode:normal}
+::view-transition-new(edition-navigation){animation:edition-nav-enter 1250ms linear both!important;mix-blend-mode:normal}
+::view-transition-group(edition-particles){animation:edition-particle-travel 1250ms cubic-bezier(.32,0,.18,1) both!important}
+::view-transition-old(edition-particles){display:none}
+::view-transition-new(edition-particles){animation:edition-particle-visibility 1250ms linear both;mix-blend-mode:normal}
+@keyframes edition-reveal-ltr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes edition-reveal-rtl{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes edition-particle-travel{from{translate:0 0}to{translate:var(--edition-wipe-distance) 0}}
+@keyframes edition-particle-visibility{0%,100%{opacity:0}8%,90%{opacity:1}}
+@keyframes edition-nav-leave{0%,28%{opacity:1}48%,100%{opacity:0}}
+@keyframes edition-nav-enter{0%,35%{opacity:0}55%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation-duration:0s!important;animation-delay:0s!important}.edition-particle-front{display:none}}
+.reduce-motion .edition-particle-front{display:none}

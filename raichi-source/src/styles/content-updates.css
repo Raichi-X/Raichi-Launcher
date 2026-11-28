@@ -1,0 +1,11 @@
+.content-update-intro{margin:0 0 16px!important;color:var(--muted);line-height:1.7}
+.content-update-summary{display:grid;gap:6px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:14px}
+.content-update-summary strong{font-size:15px}.content-update-summary>span{font-size:11px;color:var(--muted)}
+.content-update-select{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:11px;color:var(--muted);margin-bottom:14px}.content-update-select label{display:flex;align-items:center;gap:9px;cursor:pointer;margin:0}
+.content-update-list{display:grid;gap:7px;margin-bottom:16px}
+.content-update-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:11px;cursor:pointer;min-width:0}
+.content-update-row:has(input:checked){border-color:color-mix(in srgb,var(--accent) 42%,var(--border));background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.content-update-row>span:nth-child(2){display:grid;gap:3px;min-width:0;flex:1}.content-update-row strong{font-size:13px;font-weight:600}.content-update-row small{font-size:11px;color:var(--muted)}.content-update-file{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.content-update-size{font-size:11px;color:var(--muted);white-space:nowrap}
+.content-update-select input,.content-update-row input{width:16px;height:16px;flex:0 0 auto;accent-color:var(--accent)}
+.content-update-preserved{margin:12px 0 16px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;font-size:12px}.content-update-preserved summary{cursor:pointer;font-weight:600}.content-update-preserved ul{list-style:none;padding:0;display:grid;gap:12px;max-height:160px;overflow:auto}.content-update-preserved li{display:grid;gap:5px}.content-update-preserved li strong{font-size:11px;overflow-wrap:anywhere}.content-update-preserved li span{color:var(--muted);font-size:11px;line-height:1.6}
+.content-update-note{color:var(--muted);font-size:11px;line-height:1.7;margin-top:12px!important}.content-update-complete{text-align:center;padding:20px 12px}.content-update-complete>svg{color:#7ee0bd}.content-update-complete p{color:var(--muted);line-height:1.7}

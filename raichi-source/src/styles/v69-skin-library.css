@@ -1,0 +1,30 @@
+/* The collection gets two readable cards, rather than a compressed side list. */
+.skin-workspace{grid-template-columns:minmax(320px,.92fr) minmax(0,1.8fr)}
+.skin-library .skin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:2px 0;scrollbar-gutter:auto}
+.skin-library .skin-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;min-height:164px;padding:16px 10px 14px;text-align:center}
+.skin-library .skin-card>div:last-of-type{width:100%;min-width:0;flex:0 0 auto}
+.skin-library .skin-card .skin-head{display:block;width:68px;height:68px;padding:6px;border-radius:12px}
+.skin-library .skin-card .skin-head>div{width:56px;height:56px;background-size:448px 448px;background-position:-56px -56px}
+.skin-library .skin-card strong{font-size:12px;font-weight:650;line-height:1.4;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.skin-library .skin-card small{font-size:11px;line-height:1.4;margin-top:5px;color:var(--muted)}
+.skin-library .skin-card-source{display:block;color:var(--faint);font-size:10px;line-height:1.4;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skin-library .skin-online-card .skin-add-indicator{margin-top:auto;font-size:11px}
+.skin-character{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.skin-preview-column .preview-toolbar{gap:6px}
+.skin-preview-column .preview-toolbar .button,.skin-preview-column .preview-toolbar .icon-button{width:32px;min-width:32px;padding:0}
+.skin-preview-column .preview-toolbar select{flex:1;min-width:0;max-width:106px;font-size:11px;padding-left:9px;padding-right:24px}
+.skin-apply-body .skin-target-grid button{white-space:normal;line-height:1.4}
+@media(max-width:1100px){
+ .skin-workspace{grid-template-columns:320px minmax(0,1fr);gap:14px}
+ .skin-library .skin-card{padding:14px 8px;gap:10px}
+ .skin-character-header .skin-scene-picker>span{display:none}
+ .skin-character-header .skin-scene-picker select{width:106px;max-width:106px}
+ .skin-character-actions{gap:5px}
+ .skin-character-actions .icon-button{width:30px;min-width:30px;height:32px;padding:0}
+ .skin-character .skin-apply{padding-left:12px}
+}
+@media(max-width:760px){
+ .skin-workspace{grid-template-columns:1fr}
+ .skin-library .skin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .skin-library .skin-card .skin-head{display:block}
+}
