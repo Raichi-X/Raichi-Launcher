@@ -22,7 +22,7 @@
     "test": "node scripts/test-public.mjs"
   },
   "dependencies": {
-    "lucide-react": "1.52.0",
+    "lucide-react": "1.80.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "skinview3d": "3.4.2"
